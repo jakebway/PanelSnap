@@ -411,7 +411,7 @@ final class CompanionModel: ObservableObject {
         guard !series.isEmpty, settings.onlineLookup,
               let number = Int(activeMark?.issue ?? identity.issue ?? data.issue ?? ""), after || number > 1 else { return [] }
         // In a collected edition the file's own year is the reprint's, so the issue's year (from the wiki or the contents list) is used.
-        let year = activeMark?.year ?? data.issueYear ?? (activeMark == nil ? identity.year : nil)
+        let year = data.issueYear ?? activeMark?.year ?? (activeMark == nil ? identity.year : nil)
         let publisher = data.publisher ?? identity.publisher
         let key = "\(series)|\(year ?? 0)|\(number)|\(after ? "after" : "before")"
         if let hit = earlierCache[key] { return hit }
@@ -419,8 +419,13 @@ final class CompanionModel: ObservableObject {
         let beats: [StoryBeat] = await withTaskGroup(of: (Int, StoryBeat?).self) { group in
             for n in numbers {
                 group.addTask {
-                    let plan = PlannedIssue(series: series, year: year, issue: n)
-                    if let b = await CompanionModel.beat(plan, order: n, publisher: publisher) { return (n, b) }
+                    // The contents list gives the year a run began (1963), not the year of an issue (1983), so if the wiki
+                    // doesn't match with a year it is asked again without one.
+                    let years: [Int?] = year == nil ? [nil] : [year, nil]
+                    for y in years {
+                        let plan = PlannedIssue(series: series, year: y, issue: n)
+                        if let b = await CompanionModel.beat(plan, order: n, publisher: publisher) { return (n, b) }
+                    }
                     if let d = await GCDProvider.lookup(series: series, issue: String(n), year: year, publisher: publisher),
                        let syn = d.issueSynopsis {
                         return (n, StoryBeat(label: "\(series) #\(n)", text: TextClean.shorten(syn.text, limit: 300), source: syn.source,

@@ -10,9 +10,8 @@ struct CompanionView: View {
     @State private var revealed = false
     @State private var selected: CharacterCard?
     @State private var showFix = false
-    @State private var showChat = false
+    @State private var chat: ChatRequest?          // the open chat; the question it starts with travels inside it
     @State private var draft = ""
-    @State private var pending: String?
     @FocusState private var typing: Bool
 
     var body: some View {
@@ -28,7 +27,7 @@ struct CompanionView: View {
                         section("Main characters") { characterStrip }
                     }
                     if CompanionAsk.isSupported {
-                        AskEntryCard(model: model, ask: model.ask) { pending = nil; showChat = true }
+                        AskEntryCard(model: model, ask: model.ask) { chat = ChatRequest(question: nil) }
                     }
                     if !model.data.teams.isEmpty || !model.data.locations.isEmpty {
                         section("Teams & places") { teamsAndPlaces }
@@ -51,8 +50,8 @@ struct CompanionView: View {
             }
             .onChange(of: draft) { _, _ in typingChanged() }
             .onChange(of: typing) { _, focused in if focused { model.ask.prewarm(publisher: model.data.publisher) } }
-            .fullScreenCover(isPresented: $showChat, onDismiss: { pending = nil }) {
-                AskChatView(model: model, ask: model.ask, initialQuestion: pending)
+            .fullScreenCover(item: $chat) { request in
+                AskChatView(model: model, ask: model.ask, initialQuestion: request.question)
             }
             .navigationTitle("Companion")
             .navigationBarTitleDisplayMode(.inline)
@@ -80,7 +79,7 @@ struct CompanionView: View {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 8) {
                         ForEach(quickAsks, id: \.self) { q in
-                            Button { pending = q; showChat = true } label: {
+                            Button { chat = ChatRequest(question: q) } label: {
                                 Text(q).font(.footnote.weight(.medium))
                                     .padding(.horizontal, 12).padding(.vertical, 7)
                                     .background(Theme.card2, in: Capsule())
@@ -136,8 +135,7 @@ struct CompanionView: View {
         guard !q.isEmpty else { return }
         draft = ""
         typing = false
-        pending = q
-        showChat = true
+        chat = ChatRequest(question: q)
     }
 
     // MARK: Story
@@ -1144,4 +1142,12 @@ struct TypingDots: View {
         }
         .frame(height: 20)
     }
+}
+
+
+/// Opens the chat, optionally with a question to ask straight away. A new request every time, so a pre-written question
+/// is always asked again instead of showing what the last one answered.
+struct ChatRequest: Identifiable {
+    let id = UUID()
+    var question: String?
 }
