@@ -214,8 +214,12 @@ struct LibraryView: View {
                 .allowsHitTesting(shelf == nil)
 
                 if let name = shelf {
+                    // Each shelf is its own view (the id), so opening one right after closing another can never
+                    // bring back the last shelf's contents, and the old one just fades away quickly.
                     shelfPanel(name)
-                        .transition(.scale(scale: 0.88).combined(with: .opacity))
+                        .id(name)
+                        .transition(.asymmetric(insertion: .scale(scale: 0.88).combined(with: .opacity),
+                                                removal: .opacity.animation(.easeOut(duration: 0.12))))
                 }
 
                 // floating bottom bar: the yellow "add" button, or the actions while organising
