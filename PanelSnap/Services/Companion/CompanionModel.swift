@@ -484,11 +484,6 @@ final class CompanionModel: ObservableObject {
             return await era + live2
         }
         let found = await live + (await timelineTask.value)
-        // Everything found goes into one pool, and only the sentences closest in meaning to the question are kept.
-        let pool = (found + facts + plotParts(spoilers: spoilers) + surrounding).filter { Knowledge.wantsScreen(fixedQuestion) || !Knowledge.isScreenTopic(String($0.prefix(80))) }
-        let cap = budget * 45 / 100
-        let q = fixedQuestion
-        let ranked = await Task.detached(priority: .userInitiated) { Passages.best(parts: pool, question: q, maxChars: cap) }.value
         // The issues around this one (the ones before always; the ones after only if spoilers are allowed). A recap gets the
         // earlier ones in full, in order; for any other question they join the pool and the closest passages are chosen.
         var earlier = ""
@@ -505,6 +500,11 @@ final class CompanionModel: ObservableObject {
             surrounding += before.map { "[Plot of the earlier issue \($0.label), \($0.source)] " + ($0.full.isEmpty ? $0.text : $0.full) }
         }
         surrounding += after.map { "[Plot of the later issue \($0.label), \($0.source); spoilers] " + ($0.full.isEmpty ? $0.text : $0.full) }
+        // Everything found goes into one pool, and only the sentences closest in meaning to the question are kept.
+        let pool = (found + facts + plotParts(spoilers: spoilers) + surrounding).filter { Knowledge.wantsScreen(fixedQuestion) || !Knowledge.isScreenTopic(String($0.prefix(80))) }
+        let cap = budget * 45 / 100
+        let q = fixedQuestion
+        let ranked = await Task.detached(priority: .userInitiated) { Passages.best(parts: pool, question: q, maxChars: cap) }.value
         let keyFacts = ""      // the per-source note step invented facts ("Scarlet Witch is Pietro's wife"), so the answer is written from the sources directly
         // The sources come first: they are what answers are made from.
         var ctx = ""
