@@ -199,11 +199,18 @@ final class ReaderUITests: XCTestCase {
         phase("swipe-left-2");   at(0.85, 0.5).press(forDuration: 0.02, thenDragTo: at(0.15, 0.5), withVelocity: .fast, thenHoldForDuration: 0); rest()
         phase("swipe-right");    at(0.15, 0.5).press(forDuration: 0.02, thenDragTo: at(0.85, 0.5), withVelocity: .default, thenHoldForDuration: 0); rest()
         phase("page-edge-tap");  at(0.04, 0.5).tap(); rest()
-        phase("menu-open");      at(0.5, 0.5).tap(); rest()
-        phase("menu-dismiss");   at(0.5, 0.5).tap(); rest()
-        phase("menu-open-2");    at(0.5, 0.5).tap()      // no rest here: the controls hide themselves after a few seconds
+        // A tap in the middle of the page lands on a panel (and zooms to it), so the menu is opened from the white
+        // gutter between the panel rows, or failing that the page margin.
         let bar = app.descendants(matching: .any)["page-scrubber"]
-        if bar.waitForExistence(timeout: 4) {
+        func openMenu() -> Bool {
+            for y in [0.33, 0.655, 0.02, 0.985] {
+                at(0.5, y).tap()
+                if bar.waitForExistence(timeout: 1.2) { return true }
+            }
+            return false
+        }
+        phase("menu-open");      let opened = openMenu()
+        if opened {
             phase("scrub-drag")
             bar.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5))
                 .press(forDuration: 0.1, thenDragTo: bar.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)), withVelocity: .slow, thenHoldForDuration: 0.3)
@@ -212,7 +219,13 @@ final class ReaderUITests: XCTestCase {
             bar.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
                 .press(forDuration: 0.1, thenDragTo: bar.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)), withVelocity: .default, thenHoldForDuration: 0.3)
             rest()
+            phase("menu-dismiss");   at(0.5, 0.33).tap(); rest()
+        } else {
+            consoleLog("PHASE 000.0 scrubber-not-found")
         }
+        phase("page-advance-taps")
+        for _ in 0..<14 { at(0.96, 0.5).tap(); Thread.sleep(forTimeInterval: 0.55) }
+        rest()
         phase("swipe-up-companion");  at(0.5, 0.85).press(forDuration: 0.02, thenDragTo: at(0.5, 0.25), withVelocity: .default, thenHoldForDuration: 0); rest(2.2)
         phase("swipe-down-close");    at(0.5, 0.3).press(forDuration: 0.02, thenDragTo: at(0.5, 0.9), withVelocity: .default, thenHoldForDuration: 0); rest(2.0)
         phase("done")
