@@ -289,7 +289,7 @@ final class CompanionModel: ObservableObject {
         guard !collectionStory.isEmpty else { return [] }
         var limit = Int.max
         if !spoilers {
-            guard let m = activeMark, let k = plan.firstIndex(where: { $0.issue == Int(m.issue) && (m.series == nil || $0.series.lowercased().contains((m.series ?? "").lowercased()) || (m.series ?? "").lowercased().contains($0.series.lowercased())) }) else { return [] }
+            guard let m = activeMark, m.estimated != true, let k = plan.firstIndex(where: { $0.issue == Int(m.issue) && (m.series == nil || $0.series.lowercased().contains((m.series ?? "").lowercased()) || (m.series ?? "").lowercased().contains($0.series.lowercased())) }) else { return [] }
             limit = k - 1                        // the issue being read is only known up to the page (the issue facts cover it)
         }
         return collectionStory.filter { $0.order <= limit && !$0.full.isEmpty }
@@ -406,16 +406,25 @@ final class CompanionModel: ObservableObject {
 
     /// What happened in the few issues before the one being read (they are already past, so they are not spoilers).
     /// The wiki is asked first, the Grand Comics Database for anything it doesn't have. Gives up after a few seconds.
-    private func earlierIssues(count: Int = 4, after: Bool = false) async -> [StoryBeat] {
+    private func earlierIssues(count: Int = 4, after: Bool = false, spoilers: Bool = false) async -> [StoryBeat] {
         let series = activeMark?.series ?? data.series ?? identity.series ?? ""
         guard !series.isEmpty, settings.onlineLookup,
               let number = Int(activeMark?.issue ?? identity.issue ?? data.issue ?? ""), after || number > 1 else { return [] }
         // In a collected edition the file's own year is the reprint's, so the issue's year (from the wiki or the contents list) is used.
         let year = data.issueYear ?? activeMark?.year ?? (activeMark == nil ? identity.year : nil)
         let publisher = data.publisher ?? identity.publisher
-        let key = "\(series)|\(year ?? 0)|\(number)|\(after ? "after" : "before")"
+        // Where the reader is in a collected edition is only a guess until the issue's own page has been read. Until then, with
+        // spoilers off, only issues from before the book's first issue are used, so nothing inside the book is given away.
+        var upper = number
+        if !after && !spoilers && activeMark?.estimated == true {
+            let lower = series.lowercased()
+            let inBook = plan.filter { $0.series.lowercased().contains(lower) || lower.contains($0.series.lowercased()) }.map { $0.issue }
+            if let first = inBook.min() { upper = min(number, first) }
+        }
+        let key = "\(series)|\(year ?? 0)|\(number)|\(upper)|\(after ? "after" : "before")"
         if let hit = earlierCache[key] { return hit }
-        let numbers = after ? Array((number + 1)...(number + count)) : Array((max(1, number - count)..<number))
+        if !after && upper <= 1 { return [] }
+        let numbers = after ? Array((number + 1)...(number + count)) : Array((max(1, upper - count)..<upper))
         let beats: [StoryBeat] = await withTaskGroup(of: (Int, StoryBeat?).self) { group in
             for n in numbers {
                 group.addTask {
@@ -493,9 +502,9 @@ final class CompanionModel: ObservableObject {
         // earlier ones in full, in order; for any other question they join the pool and the closest passages are chosen.
         var earlier = ""
         var surrounding: [String] = []
-        let before = await earlierIssues()
+        let before = await earlierIssues(spoilers: spoilers)
         var after: [StoryBeat] = []
-        if spoilers { after = await earlierIssues(count: 2, after: true) }
+        if spoilers { after = await earlierIssues(count: 2, after: true, spoilers: true) }
         if !before.isEmpty && CompanionModel.wantsRecap(question) {
             let each = max(300, min(1000, budget * 30 / 100 / before.count))
             earlier = "WHAT HAPPENED IN THE ISSUES JUST BEFORE THIS ONE (earlier issues of the same series, oldest first; already past for the reader, so safe to tell):\n"
