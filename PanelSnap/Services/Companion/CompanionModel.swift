@@ -494,7 +494,8 @@ final class CompanionModel: ObservableObject {
         var earlier = ""
         var surrounding: [String] = []
         let before = await earlierIssues()
-        let after = spoilers ? await earlierIssues(count: 2, after: true) : []
+        var after: [StoryBeat] = []
+        if spoilers { after = await earlierIssues(count: 2, after: true) }
         if !before.isEmpty && CompanionModel.wantsRecap(question) {
             let each = max(300, min(1000, budget * 30 / 100 / before.count))
             earlier = "WHAT HAPPENED IN THE ISSUES JUST BEFORE THIS ONE (earlier issues of the same series, oldest first; already past for the reader, so safe to tell):\n"
