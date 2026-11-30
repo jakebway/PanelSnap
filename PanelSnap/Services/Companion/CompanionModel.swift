@@ -391,6 +391,58 @@ final class CompanionModel: ObservableObject {
                          full: TextClean.shorten(syn.text, limit: 1000), order: order)
     }
 
+    // MARK: The issues just before this one
+
+    private var earlierCache: [String: [StoryBeat]] = [:]
+
+    /// "What's the story so far?", "recap", "catch me up": questions that are answered from what came before this issue.
+    static func wantsRecap(_ question: String) -> Bool {
+        let q = question.lowercased()
+        let phrases = ["so far", "recap", "catch me up", "catch up", "previously", "what happened", "what led", "leading up", "lead up",
+                       "last issue", "previous issue", "earlier issue", "story to date", "background", "backstory", "where are we", "what did i miss", "what have i missed"]
+        return phrases.contains { q.contains($0) }
+    }
+
+    /// What happened in the few issues before the one being read (they are already past, so they are not spoilers).
+    /// The wiki is asked first, the Grand Comics Database for anything it doesn't have. Gives up after a few seconds.
+    private func earlierIssues(count: Int = 4) async -> [StoryBeat] {
+        let series = activeMark?.series ?? data.series ?? identity.series ?? ""
+        guard !series.isEmpty, settings.onlineLookup,
+              let number = Int(activeMark?.issue ?? identity.issue ?? data.issue ?? ""), number > 1 else { return [] }
+        let year = activeMark?.year ?? identity.year
+        let publisher = data.publisher ?? identity.publisher
+        let key = "\(series)|\(year ?? 0)|\(number)"
+        if let hit = earlierCache[key] { return hit }
+        let numbers = Array((max(1, number - count)..<number))
+        let beats: [StoryBeat] = await withTaskGroup(of: (Int, StoryBeat?).self) { group in
+            for n in numbers {
+                group.addTask {
+                    let plan = PlannedIssue(series: series, year: year, issue: n)
+                    if let b = await CompanionModel.beat(plan, order: n, publisher: publisher) { return (n, b) }
+                    if let d = await GCDProvider.lookup(series: series, issue: String(n), year: year, publisher: publisher),
+                       let syn = d.issueSynopsis {
+                        return (n, StoryBeat(label: "\(series) #\(n)", text: TextClean.shorten(syn.text, limit: 300), source: syn.source,
+                                             full: TextClean.shorten(syn.text, limit: 1000), order: n))
+                    }
+                    return (n, nil)
+                }
+            }
+            group.addTask { try? await Task.sleep(nanoseconds: 9_000_000_000); return (-1, nil) }     // stop waiting after a few seconds
+            var found: [(Int, StoryBeat)] = []
+            var finished = 0
+            for await (n, b) in group {
+                if n == -1 { break }
+                finished += 1
+                if let b = b { found.append((n, b)) }
+                if finished >= numbers.count { break }
+            }
+            group.cancelAll()
+            return found.sorted { $0.0 < $1.0 }.map { $0.1 }
+        }
+        if !beats.isEmpty { earlierCache[key] = beats }
+        return beats
+    }
+
     func askContext(spoilers: Bool, question: String, budget: Int) async -> String {
         if !readingPages { await readRecentPages() }               // usually already done in the background
         else {
@@ -435,11 +487,23 @@ final class CompanionModel: ObservableObject {
         let cap = budget * 45 / 100
         let q = fixedQuestion
         let ranked = await Task.detached(priority: .userInitiated) { Passages.best(parts: pool, question: q, maxChars: cap) }.value
+        // For a recap, what happened in the previous issues goes in first, in order, so the answer is built on it.
+        var earlier = ""
+        if CompanionModel.wantsRecap(question) && collectionStory.isEmpty {
+            let beats = await earlierIssues()
+            if !beats.isEmpty {
+                let each = max(300, min(1000, budget * 30 / 100 / beats.count))
+                earlier = "WHAT HAPPENED IN THE ISSUES JUST BEFORE THIS ONE (earlier issues of the same series, oldest first; already past for the reader, so safe to tell):\n"
+                    + beats.map { "[\($0.label), \($0.source)] " + TextClean.shorten($0.full.isEmpty ? $0.text : $0.full, limit: each) }.joined(separator: "\n")
+                    + "\n\n"
+            }
+        }
         let keyFacts = ""      // the per-source note step invented facts ("Scarlet Witch is Pietro's wife"), so the answer is written from the sources directly
         // The sources come first: they are what answers are made from.
         var ctx = ""
         let visitors = visitorHint(question: fixedQuestion)
         if !visitors.isEmpty { ctx += "FROM THE PLOT (certain): " + visitors + "\n\n" }
+        ctx += earlier
         if !keyFacts.isEmpty { ctx += "KEY FACTS pulled out of the sources for this question:\n" + keyFacts + "\n\n" }
         if !ranked.isEmpty { ctx += "SOURCES - the most relevant passages from the comics wiki, Wikipedia and the web:\n" + ranked.joined(separator: "\n") + "\n\n" }
         ctx += "ABOUT THE COMIC BEING READ:\n" + info

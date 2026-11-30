@@ -78,6 +78,9 @@ final class CompanionAsk: ObservableObject {
     When the reader asks where a character is during this story and the sources and pages show the character does not appear, \
     say so in one short sentence, then say where that character is or what they are doing around the same time (use the year \
     or issue numbers) if the sources say; if no source says, say that plainly. \
+    When the reader asks for the story so far, a recap or what led up to this issue, retell the notes headed "WHAT HAPPENED IN THE ISSUES \
+    JUST BEFORE THIS ONE" in order, naming the characters and what changed, in up to six sentences, then say in one sentence what is \
+    happening on the pages now. The page words alone never give the story so far. If those notes are missing, say you could not find the earlier issues. \
     Do not reveal events the reader has not reached unless spoilers are allowed. At most four sentences unless asked for more. \
     The page words and any attached picture only show who is in the scene and what they say; they do not tell you where \
     anyone lives or what a place or group is. For that, use only the live search results and fact sheets.
