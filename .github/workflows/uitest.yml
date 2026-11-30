@@ -88,7 +88,14 @@ jobs:
         if: always()
         run: |
           mkdir -p report/ui
-          [ -f flow.mp4 ] && cp flow.mp4 report/ui/flow.mp4 || true
+          if [ -f flow.mp4 ]; then
+            # GitHub refuses files over 100 MB, so a big recording is re-encoded smaller first.
+            if [ "$(stat -f%z flow.mp4)" -gt 50000000 ]; then
+              avconvert --preset PresetMediumQuality --source flow.mp4 --output report/ui/flow.mov --replace 2>&1 | tail -3 || true
+            fi
+            [ -f report/ui/flow.mov ] || cp flow.mp4 report/ui/flow.mp4
+            find report/ui -type f -size +95M -print -delete || true
+          fi
           cp rec.log report/ui/rec.log 2>/dev/null || true
           grep "PHASE" test-ui.log | sed 's/^.*PHASE/PHASE/' > report/ui/phases.txt || true
           xcrun xcresulttool export attachments --path ui.xcresult --output-path /tmp/att || true
