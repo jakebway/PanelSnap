@@ -72,7 +72,7 @@ jobs:
           set -o pipefail
           set +e
           # Record the whole screen while the tests run, for the frame-by-frame smoothness check.
-          xcrun simctl io ${{ steps.sim.outputs.udid }} recordVideo --codec h264 --force flow.mp4 > rec.log 2>&1 &
+          xcrun simctl io ${{ steps.sim.outputs.udid }} recordVideo --display=1 --codec h264 --force flow.mp4 > rec.log 2>&1 &
           REC=$!
           sleep 2
           xcodebuild test-without-building -project PanelSnap.xcodeproj -scheme PanelSnap \
