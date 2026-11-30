@@ -80,14 +80,16 @@ jobs:
             ${{ inputs.only != '' && format('-only-testing:PanelSnapUITests/ReaderUITests/{0}', inputs.only) || '' }} \
             -resultBundlePath ui.xcresult 2>&1 | tee test-ui.log | tail -n 80
           RC=${PIPESTATUS[0]}
-          kill -INT $REC 2>/dev/null || true
-          wait $REC 2>/dev/null || true
+          pkill -INT -f "simctl io .* recordVideo" 2>/dev/null || kill -INT $REC 2>/dev/null || true
+          sleep 4
+          ls -la flow.mp4 >> rec.log 2>&1 || true
           exit $RC
       - name: Collect results
         if: always()
         run: |
           mkdir -p report/ui
           [ -f flow.mp4 ] && cp flow.mp4 report/ui/flow.mp4 || true
+          cp rec.log report/ui/rec.log 2>/dev/null || true
           grep "PHASE" test-ui.log | sed 's/^.*PHASE/PHASE/' > report/ui/phases.txt || true
           xcrun xcresulttool export attachments --path ui.xcresult --output-path /tmp/att || true
           python3 - <<'PY'
