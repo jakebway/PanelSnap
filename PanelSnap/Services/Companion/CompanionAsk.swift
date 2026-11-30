@@ -83,7 +83,7 @@ final class CompanionAsk: ObservableObject {
     End with a part starting "Right now:" of two or three sentences giving the most detail you can about the pages the reader has actually read: \
     who is there, what they say and do, and what has just happened, using the page words and the issue facts up to the page on screen. The page words alone never give the story so far. \
     If those notes are missing, say you could not find the earlier issues. \
-    Do not reveal events the reader has not reached unless spoilers are allowed. At most four sentences unless asked for more. \
+    Do not reveal events the reader has not reached unless spoilers are allowed. At most four sentences unless asked for more (a recap may be longer). \
     The page words and any attached picture only show who is in the scene and what they say; they do not tell you where \
     anyone lives or what a place or group is. For that, use only the live search results and fact sheets.
     """
