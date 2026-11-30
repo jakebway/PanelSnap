@@ -178,7 +178,20 @@ final class CompanionAsk: ObservableObject {
             var permissive = false
             for attempt in 0..<3 {
                 let ctx = await gather(budget)
-                let prompt = makePrompt(ctx)
+                var prompt = makePrompt(ctx)
+                // Think first: work out, from the sources only, what the facts add up to; then write the answer from that.
+                if page == nil || attempt > 0 {
+                    stage = "Thinking…"
+                    if let thought = await Self.think(prompt: prompt, permissive: permissive) {
+                        let checked = Self.ground(thought, context: ctx)
+                        usedPrompt = ctx + "\n\n" + checked
+                        prompt = "YOUR NOTES FROM THE SOURCES (facts already checked, then what they add up to):\n" + checked + "\n\n"
+                            + (earlier.isEmpty ? "" : "EARLIER IN THIS CONVERSATION (context only; do not repeat these answers):\n\(earlier)\n\n")
+                            + "QUESTION: \(q)\nAnswer the question from your notes. Explain how the facts connect (order of events, cause and effect, who is where) instead of just listing them. "
+                            + "If the notes say something is unknown, say plainly that the sources do not say. Do not mention the notes."
+                    }
+                    stage = "Writing…"
+                }
                 let session: LanguageModelSession
                 if attempt == 0, let w = warm as? LanguageModelSession { session = w; warm = nil }
                 else { session = Self.makeSession(publisher: publisher, permissive: permissive, notes: notes) }
@@ -231,6 +244,31 @@ final class CompanionAsk: ObservableObject {
         #endif
         set("", failed: true)
     }
+
+    private static let thinkInstructions = """
+    You are a careful comics analyst. Read the sources and the question, then write exactly this, using only what the sources say \
+    (copy names, places and events exactly; never add anything from memory):
+    FACTS: up to six short lines, each starting with "- ", each one fact from the sources that helps answer the question, with the source in brackets.
+    CONNECTIONS: one or two sentences on what the facts add up to for this question: put events in order, link cause and effect, say who is where and why.
+    UNKNOWN: one short line on what the question asks that the sources do not say, or "nothing".
+    """
+
+    #if canImport(FoundationModels)
+    /// A first pass that reasons over everything gathered: the relevant facts, how they connect, and what is missing.
+    /// Returns nil if it fails, and the answer is then written straight from the sources as before.
+    @available(iOS 26.0, *)
+    static func think(prompt: String, permissive: Bool) async -> String? {
+        let model = permissive ? SystemLanguageModel(guardrails: .permissiveContentTransformations) : SystemLanguageModel.default
+        let session = LanguageModelSession(model: model, instructions: Instructions(thinkInstructions))
+        do {
+            let r = try await session.respond(to: prompt, options: GenerationOptions(temperature: 0.1, maximumResponseTokens: 320))
+            let text = r.content.trimmingCharacters(in: .whitespacesAndNewlines)
+            return text.count > 30 ? text : nil
+        } catch {
+            return nil
+        }
+    }
+    #endif
 
     /// True when two answers use mostly the same words.
     static func similar(_ a: String, _ b: String) -> Bool {
