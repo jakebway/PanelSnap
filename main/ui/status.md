@@ -1,34 +1,38 @@
-# UI test: failure
+# UI test: success
 
 ```
-Test Case '-[PanelSnapUITests.ReaderUITests testMakeShelf]' started.
-2026-11-30 04:41:42.937 xcodebuild[14237:48378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-Tests/UI/ReaderUITests.swift:169: error: -[PanelSnapUITests.ReaderUITests testMakeShelf] : XCTAssertTrue failed - holding a comic on another should open the new-shelf naming sheet
-Test Case '-[PanelSnapUITests.ReaderUITests testMakeShelf]' failed (110.774 seconds).
-Test Case '-[PanelSnapUITests.ReaderUITests testOmnibusCompanion]' started.
-2026-11-30 04:43:32.543 xcodebuild[14237:48378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-UITEST: banner at the start: (no banner)
-Tests/UI/ReaderUITests.swift:240: error: -[PanelSnapUITests.ReaderUITests testOmnibusCompanion] : XCTAssertTrue failed - page 2 onwards is issue #1, got: (no banner)
-Test Case '-[PanelSnapUITests.ReaderUITests testOmnibusCompanion]' failed (203.375 seconds).
-Test Case '-[PanelSnapUITests.ReaderUITests testPageSwipes]' started.
-2026-11-30 04:46:56.287 xcodebuild[14237:48378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-Test Case '-[PanelSnapUITests.ReaderUITests testPageSwipes]' passed (47.526 seconds).
-Test Case '-[PanelSnapUITests.ReaderUITests testPinchFromSnappedPanelIsContinuous]' started.
-2026-11-30 04:47:42.568 xcodebuild[14237:48378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-UITEST: pinch continuity diff: 0.12229212055192447
-Tests/UI/ReaderUITests.swift:193: error: -[PanelSnapUITests.ReaderUITests testPinchFromSnappedPanelIsContinuous] : XCTAssertLessThan failed: ("0.12229212055192447") is not less than ("0.1") - a small pinch on a snapped panel should look like the same view, slightly larger
-Test Case '-[PanelSnapUITests.ReaderUITests testPinchFromSnappedPanelIsContinuous]' failed (39.881 seconds).
-Test Case '-[PanelSnapUITests.ReaderUITests testReaderGestures]' started.
-2026-11-30 04:48:24.306 xcodebuild[14237:48378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-UITEST: glide movement after release: 0.11496459694989107
-Test Case '-[PanelSnapUITests.ReaderUITests testReaderGestures]' passed (52.089 seconds).
-Test Case '-[PanelSnapUITests.ReaderUITests testVerticalScroll]' started.
-2026-11-30 04:49:14.285 xcodebuild[14237:48378] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
-Test Case '-[PanelSnapUITests.ReaderUITests testVerticalScroll]' passed (48.060 seconds).
-Test Suite 'ReaderUITests' failed at 2026-11-30 04:50:01.232.
-	 Executed 6 tests, with 3 failures (0 unexpected) in 501.705 (501.731) seconds
-Test Suite 'PanelSnapUITests.xctest' failed at 2026-11-30 04:50:01.239.
-	 Executed 6 tests, with 3 failures (0 unexpected) in 501.705 (501.738) seconds
-Test Suite 'All tests' failed at 2026-11-30 04:50:01.239.
-	 Executed 6 tests, with 3 failures (0 unexpected) in 501.705 (501.747) seconds
+Test Case '-[PanelSnapUITests.ReaderUITests testGestureFlow]' started.
+2026-11-30 05:16:17.230 xcodebuild[24656:76657] [MT] IDELaunchParametersSnapshot: debugger version lookup failed for path '<nil>': noURL
+UITEST: PHASE 015.1 panel-next-1
+UITEST: PHASE 019.4 panel-next-2
+UITEST: PHASE 021.9 panel-next-3
+UITEST: PHASE 024.9 panel-back
+UITEST: PHASE 028.5 tap-other-panel
+UITEST: PHASE 031.2 tap-panel-again
+UITEST: PHASE 034.1 overview-tap
+UITEST: PHASE 036.7 pinch-in
+UITEST: PHASE 041.5 pan
+UITEST: PHASE 044.9 flick
+UITEST: PHASE 048.1 pinch-out
+UITEST: PHASE 050.7 double-tap-in
+UITEST: PHASE 053.2 double-tap-out
+UITEST: PHASE 055.8 pinch-on-panel
+UITEST: PHASE 063.4 pinch-out-to-page
+UITEST: PHASE 065.9 swipe-left-1
+UITEST: PHASE 068.8 swipe-left-2
+UITEST: PHASE 072.2 swipe-right
+UITEST: PHASE 076.2 page-edge-tap
+UITEST: PHASE 079.6 menu-open
+UITEST: PHASE 082.0 menu-dismiss
+UITEST: PHASE 084.3 menu-open-2
+UITEST: PHASE 090.0 swipe-up-companion
+UITEST: PHASE 093.7 swipe-down-close
+UITEST: PHASE 097.3 done
+Test Case '-[PanelSnapUITests.ReaderUITests testGestureFlow]' passed (124.139 seconds).
+Test Suite 'ReaderUITests' passed at 2026-11-30 05:18:16.975.
+	 Executed 1 test, with 0 failures (0 unexpected) in 124.139 (124.167) seconds
+Test Suite 'PanelSnapUITests.xctest' passed at 2026-11-30 05:18:16.989.
+	 Executed 1 test, with 0 failures (0 unexpected) in 124.139 (124.180) seconds
+Test Suite 'Selected tests' passed at 2026-11-30 05:18:16.989.
+	 Executed 1 test, with 0 failures (0 unexpected) in 124.139 (124.183) seconds
 ```
