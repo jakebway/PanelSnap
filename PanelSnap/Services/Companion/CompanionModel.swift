@@ -409,7 +409,8 @@ final class CompanionModel: ObservableObject {
         let series = activeMark?.series ?? data.series ?? identity.series ?? ""
         guard !series.isEmpty, settings.onlineLookup,
               let number = Int(activeMark?.issue ?? identity.issue ?? data.issue ?? ""), number > 1 else { return [] }
-        let year = activeMark?.year ?? identity.year
+        // In a collected edition the file's own year is the reprint's, so the issue's year (from the wiki or the contents list) is used.
+        let year = activeMark?.year ?? data.issueYear ?? (activeMark == nil ? identity.year : nil)
         let publisher = data.publisher ?? identity.publisher
         let key = "\(series)|\(year ?? 0)|\(number)"
         if let hit = earlierCache[key] { return hit }
@@ -489,7 +490,9 @@ final class CompanionModel: ObservableObject {
         let ranked = await Task.detached(priority: .userInitiated) { Passages.best(parts: pool, question: q, maxChars: cap) }.value
         // For a recap, what happened in the previous issues goes in first, in order, so the answer is built on it.
         var earlier = ""
-        if CompanionModel.wantsRecap(question) && collectionStory.isEmpty {
+        // (A collected edition already knows its own earlier issues; the ones before the book's first issue still come from here.)
+        let knownBefore = collectionStory.filter { $0.order < (activeMark.flatMap { m in plan.firstIndex(where: { $0.issue == Int(m.issue) }) } ?? 0) }.count
+        if CompanionModel.wantsRecap(question) && knownBefore < 3 {
             let beats = await earlierIssues()
             if !beats.isEmpty {
                 let each = max(300, min(1000, budget * 30 / 100 / beats.count))
