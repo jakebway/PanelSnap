@@ -567,7 +567,17 @@ struct LibraryView: View {
                     }
                 }
             }
-            .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Color(white: 0.085)))
+            // The same dark wood and brown rim as the shelf's thumbnail in the library, just blown up.
+            .background {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 26, style: .continuous)
+                        .fill(LinearGradient(colors: [Color(red: 0.22, green: 0.14, blue: 0.09), Color(red: 0.12, green: 0.08, blue: 0.05)],
+                                             startPoint: .top, endPoint: .bottom))
+                    RoundedRectangle(cornerRadius: 26, style: .continuous)
+                        .strokeBorder(Color(red: 0.55, green: 0.36, blue: 0.20).opacity(0.9), lineWidth: 4)
+                    RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(Color.black.opacity(0.9), lineWidth: 1)
+                }
+            }
             .coordinateSpace(name: "panelspace")
             .onPreferenceChange(DragFramesKey.self) { panelDrag.frames = $0 }
             .onDrop(of: [.text], delegate: GridDropDelegate(
@@ -580,7 +590,6 @@ struct LibraryView: View {
                     if case .comic(let a) = dragged, case .comic(let b) = target { reorder(a, onto: b) }
                 },
                 stack: { _, _ in }))
-            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).strokeBorder(Color.white.opacity(0.12), lineWidth: 1))
             .clipShape(RoundedRectangle(cornerRadius: 26, style: .continuous))
             .shadow(color: .black.opacity(0.6), radius: 24, y: 10)
             .padding(.horizontal, 18)
