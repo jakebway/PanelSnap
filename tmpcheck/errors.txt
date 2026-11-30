@@ -1,0 +1,4 @@
+    |                                                                     `- error: use of local variable 'surrounding' before its declaration
+    |                    `- error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CompanionModel.swift:488:20: error: the compiler is unable to type-check this expression in reasonable time; try breaking up the expression into distinct sub-expressions
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CompanionModel.swift:488:69: error: use of local variable 'surrounding' before its declaration

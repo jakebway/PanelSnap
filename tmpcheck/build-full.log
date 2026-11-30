@@ -1,0 +1,400 @@
+125 |                 await MainActor.run {
+126 |                     guard let self = self, token == self.loadToken else { return }
+    |                                      `- warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+127 |                     self.isLoading = false
+128 |                     self.loadError = "Page \(page + 1) couldn't be read."
+
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ReaderModel.swift:142:34: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+140 |             let ui = UIImage(cgImage: cg)
+141 |             await MainActor.run {
+142 |                 guard let self = self else { return }
+    |                                  `- warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+143 |                 self.imageCache[page] = ui
+144 |                 self.panelMemo[page] = rects
+
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ReaderModel.swift:189:47: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+187 |             Task.detached(priority: .utility) { [weak self] in
+188 |                 guard let cg = src.pageImage(at: next, maxPixel: 2600) else {
+189 |                     await MainActor.run { _ = self?.prefetching.remove(next) }
+    |                                               `- warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+190 |                     return
+191 |                 }
+
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ReaderModel.swift:200:38: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+198 |                 let ui = UIImage(cgImage: cg)
+199 |                 await MainActor.run {
+200 |                     guard let self = self else { return }
+    |                                      `- warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+201 |                     self.prefetching.remove(next)
+202 |                     if abs(next - self.pageIndex) <= 1 {
+
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ReaderModel.swift:294:36: warning: capture of 'src' with non-Sendable type 'any ComicSource' in a '@Sendable' closure [#SendableClosureCaptures]
+292 |                 autoreleasepool {
+293 |                     if latest.value != page { cont.resume(returning: nil); return }
+294 |                     guard let cg = src.pageImage(at: page, maxPixel: 360) else { cont.resume(returning: nil); return }
+    |                                    `- warning: capture of 'src' with non-Sendable type 'any ComicSource' in a '@Sendable' closure [#SendableClosureCaptures]
+295 |                     cont.resume(returning: UIImage(cgImage: cg))
+296 |                 }
+
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ComicSource.swift:6:10: note: protocol 'ComicSource' does not conform to the 'Sendable' protocol
+  4 | 
+  5 | /// A comic file we can read pages from (CBZ, CBR, CB7, PDF, EPUB ...).
+  6 | protocol ComicSource: AnyObject {
+    |          `- note: protocol 'ComicSource' does not conform to the 'Sendable' protocol
+  7 |     var pageCount: Int { get }
+  8 |     /// The embedded ComicInfo.xml, if any.
+
+[#SendableClosureCaptures]: <https://docs.swift.org/compiler/documentation/diagnostics/sendable-closure-captures>
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/App/PanelSnapApp.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile PanelSnapApp.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/Passages.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile Passages.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/Providers.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile Providers.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/RarComicSource.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile RarComicSource.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ReaderModel.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ReaderModel.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/ReaderView.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ReaderView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/SegmentedDownloader.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile SegmentedDownloader.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/SettingsView.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile SettingsView.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/SevenZipComicSource.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile SevenZipComicSource.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/ShelfViews.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ShelfViews.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/VerticalReader.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile VerticalReader.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/WebSearch.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile WebSearch.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ZipComicSource.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ZipComicSource.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/ZoomLayer.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ZoomLayer.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources/CoreMLGenerated/InkwellPanels/InkwellPanels.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile InkwellPanels.swift
+
+SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+SwiftEmitModule normal x86_64 Emitting\ module\ for\ PanelSnap (in target 'PanelSnap' from project 'PanelSnap')
+
+SwiftCompile normal x86_64 (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    
+
+SwiftDriverJobDiscovery normal arm64 Emitting module for PanelSnap (in target 'PanelSnap' from project 'PanelSnap')
+
+SwiftDriver\ Compilation\ Requirements PanelSnap normal arm64 com.apple.xcode.tools.swift.compiler (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PanelSnap -Onone @/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap.SwiftFileList -DDEBUG -Xcc -fmodule-map-file\=/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/Cunrar.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CsevenZip.modulemap -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target arm64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator -F /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/PanelSnap/PanelSnap/build-sim/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -output-file-map /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/PanelSnap/PanelSnap/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/PanelSnap-generated-files.hmap -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/PanelSnap-own-target-headers.hmap -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/PanelSnap-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap-e8babe686f61200db62ed88ca08def9f-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/PanelSnap-project-headers.hmap -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/SourcePackages/checkouts/Unrar.swift/Sources/Cunrar/include -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/SourcePackages/checkouts/SevenZip.swift/Sources/CsevenZip/include -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources-normal/arm64 -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources/arm64 -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap-Swift.h -working-directory /Users/runner/work/PanelSnap/PanelSnap -experimental-emit-module-separately -disable-cmo
+
+SwiftDriverJobDiscovery normal x86_64 Emitting module for PanelSnap (in target 'PanelSnap' from project 'PanelSnap')
+
+SwiftDriver\ Compilation\ Requirements PanelSnap normal x86_64 com.apple.xcode.tools.swift.compiler (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-Swift-Compilation-Requirements -- /Applications/Xcode_27.1.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc -module-name PanelSnap -Onone @/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap.SwiftFileList -DDEBUG -Xcc -fmodule-map-file\=/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/Cunrar.modulemap -Xcc -fmodule-map-file\=/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/GeneratedModuleMaps-iphonesimulator/CsevenZip.modulemap -enable-bare-slash-regex -enable-experimental-feature DebugDescriptionMacro -sdk /Applications/Xcode_27.1.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.1.sdk -target x86_64-apple-ios17.0-simulator -g -module-cache-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/ModuleCache.noindex -Xfrontend -serialize-debugging-options -enable-testing -index-store-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/Index.noindex/DataStore -Xcc -D_LIBCPP_HARDENING_MODE\=_LIBCPP_HARDENING_MODE_DEBUG -swift-version 5 -I /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator -F /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PackageFrameworks -F /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator -c -j3 -enable-batch-mode -incremental -Xcc -ivfsstatcache -Xcc /Users/runner/work/PanelSnap/PanelSnap/build-sim/SDKStatCaches.noindex/iphonesimulator27.1-24A94232-e829b21a6f8c9b70876ba0858053c0444d9d9db8bd6230e456490c80ea63f8ae.sdkstatcache -output-file-map /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap-OutputFileMap.json -save-temps -no-color-diagnostics -explicit-module-build -module-cache-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules -clang-scanner-module-cache-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/ModuleCache.noindex -sdk-module-cache-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/SDKExplicitPrecompiledModules -emit-dependencies -emit-module -emit-module-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap.swiftmodule -serialize-diagnostics -dependency-scan-serialize-diagnostics-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap-dependency-scan.dia -validate-clang-modules-once -clang-build-session-file /Users/runner/work/PanelSnap/PanelSnap/build-sim/ModuleCache.noindex/Session.modulevalidation -Xcc -fmodules-prune-interval\=86400 -Xcc -fmodules-prune-after\=345600 -emit-const-values -const-gather-protocols-list /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap_const_extract_protocols.json -Xcc -iquote -Xcc /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/PanelSnap-generated-files.hmap -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/PanelSnap-own-target-headers.hmap -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/PanelSnap-all-non-framework-target-headers.hmap -Xcc -ivfsoverlay -Xcc /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap-e8babe686f61200db62ed88ca08def9f-VFS-iphonesimulator/all-product-headers.yaml -Xcc -iquote -Xcc /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/PanelSnap-project-headers.hmap -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/SourcePackages/checkouts/Unrar.swift/Sources/Cunrar/include -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/SourcePackages/checkouts/SevenZip.swift/Sources/CsevenZip/include -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/include -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources-normal/x86_64 -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources/x86_64 -Xcc -I/Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources -Xcc -DDEBUG\=1 -emit-objc-header -emit-objc-header-path /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap-Swift.h -working-directory /Users/runner/work/PanelSnap/PanelSnap -experimental-emit-module-separately -disable-cmo
+
+SwiftCompile normal x86_64 Compiling\ PanelSnapApp.swift,\ Passages.swift,\ Providers.swift,\ RarComicSource.swift,\ ReaderModel.swift,\ ReaderView.swift,\ SegmentedDownloader.swift,\ SettingsView.swift,\ SevenZipComicSource.swift,\ ShelfViews.swift,\ VerticalReader.swift,\ WebSearch.swift,\ ZipComicSource.swift,\ ZoomLayer.swift,\ InkwellPanels.swift,\ GeneratedAssetSymbols.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/App/PanelSnapApp.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/Passages.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/Providers.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/RarComicSource.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ReaderModel.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/ReaderView.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/SegmentedDownloader.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/SettingsView.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/SevenZipComicSource.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/ShelfViews.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/VerticalReader.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/WebSearch.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ZipComicSource.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/ZoomLayer.swift /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources/CoreMLGenerated/InkwellPanels/InkwellPanels.swift /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PanelSnap' from project 'PanelSnap')
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/App/PanelSnapApp.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile PanelSnapApp.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/Passages.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile Passages.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/Providers.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile Providers.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/RarComicSource.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile RarComicSource.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ReaderModel.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ReaderModel.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/ReaderView.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ReaderView.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/SegmentedDownloader.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile SegmentedDownloader.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/SettingsView.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile SettingsView.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/SevenZipComicSource.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile SevenZipComicSource.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/ShelfViews.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ShelfViews.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/VerticalReader.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile VerticalReader.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/WebSearch.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile WebSearch.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ZipComicSource.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ZipComicSource.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/ZoomLayer.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ZoomLayer.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources/CoreMLGenerated/InkwellPanels/InkwellPanels.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile InkwellPanels.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources/GeneratedAssetSymbols.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile GeneratedAssetSymbols.swift
+
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ReaderModel.swift:64:13: warning: capture of 'cache' with non-Sendable type 'PanelCache' in a '@Sendable' closure [#SendableClosureCaptures]
+ 62 |         let cache = panelCache
+ 63 |         observers.append(NotificationCenter.default.addObserver(forName: UIApplication.willResignActiveNotification, object: nil, queue: .main) { _ in
+ 64 |             cache.flush()
+    |             `- warning: capture of 'cache' with non-Sendable type 'PanelCache' in a '@Sendable' closure [#SendableClosureCaptures]
+ 65 |         })
+ 66 |         observers.append(NotificationCenter.default.addObserver(forName: UIApplication.didReceiveMemoryWarningNotification, object: nil, queue: .main) { [weak self] _ in
+
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/PanelCache.swift:5:13: note: class 'PanelCache' does not conform to the 'Sendable' protocol
+ 3 | 
+ 4 | /// Remembers detected panels so a page is only analysed once.
+ 5 | final class PanelCache {
+   |             `- note: class 'PanelCache' does not conform to the 'Sendable' protocol
+ 6 |     private struct Stored: Codable {
+ 7 |         var version: Int
+
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ReaderModel.swift:126:38: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+124 |             guard let cg = src.pageImage(at: page, maxPixel: maxPixel) else {
+125 |                 await MainActor.run {
+126 |                     guard let self = self, token == self.loadToken else { return }
+    |                                      `- warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+127 |                     self.isLoading = false
+128 |                     self.loadError = "Page \(page + 1) couldn't be read."
+
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ReaderModel.swift:142:34: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+140 |             let ui = UIImage(cgImage: cg)
+141 |             await MainActor.run {
+142 |                 guard let self = self else { return }
+    |                                  `- warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+143 |                 self.imageCache[page] = ui
+144 |                 self.panelMemo[page] = rects
+
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ReaderModel.swift:189:47: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+187 |             Task.detached(priority: .utility) { [weak self] in
+188 |                 guard let cg = src.pageImage(at: next, maxPixel: 2600) else {
+189 |                     await MainActor.run { _ = self?.prefetching.remove(next) }
+    |                                               `- warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+190 |                     return
+191 |                 }
+
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ReaderModel.swift:200:38: warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+198 |                 let ui = UIImage(cgImage: cg)
+199 |                 await MainActor.run {
+200 |                     guard let self = self else { return }
+    |                                      `- warning: reference to captured var 'self' in concurrently-executing code; this is an error in the Swift 6 language mode [#SendableClosureCaptures]
+201 |                     self.prefetching.remove(next)
+202 |                     if abs(next - self.pageIndex) <= 1 {
+
+SwiftMergeGeneratedHeaders /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources/PanelSnap-Swift.h /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap-Swift.h /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap-Swift.h (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-swiftHeaderTool -arch arm64 /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap-Swift.h -arch x86_64 /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap-Swift.h -o /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/DerivedSources/PanelSnap-Swift.h
+
+SwiftDriverJobDiscovery normal arm64 Compiling PanelSnapApp.swift, Passages.swift, Providers.swift, RarComicSource.swift, ReaderModel.swift, ReaderView.swift, SegmentedDownloader.swift, SettingsView.swift, SevenZipComicSource.swift, ShelfViews.swift, VerticalReader.swift, WebSearch.swift, ZipComicSource.swift, ZoomLayer.swift, InkwellPanels.swift, GeneratedAssetSymbols.swift (in target 'PanelSnap' from project 'PanelSnap')
+
+Copy /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/x86_64-apple-ios-simulator.swiftmodule /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap.swiftmodule (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap.swiftmodule /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/x86_64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/x86_64-apple-ios-simulator.swiftdoc /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap.swiftdoc (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap.swiftdoc /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/x86_64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/x86_64-apple-ios-simulator.abi.json /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap.abi.json (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap.abi.json /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/x86_64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/arm64-apple-ios-simulator.swiftmodule /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap.swiftmodule (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap.swiftmodule /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/arm64-apple-ios-simulator.swiftmodule
+
+Copy /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/arm64-apple-ios-simulator.swiftdoc /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap.swiftdoc (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap.swiftdoc /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/arm64-apple-ios-simulator.swiftdoc
+
+Copy /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/arm64-apple-ios-simulator.abi.json /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap.abi.json (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap.abi.json /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/arm64-apple-ios-simulator.abi.json
+
+Copy /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap.swiftsourceinfo (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/x86_64/PanelSnap.swiftsourceinfo /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/Project/x86_64-apple-ios-simulator.swiftsourceinfo
+
+Copy /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap.swiftsourceinfo (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-copy -exclude .DS_Store -exclude CVS -exclude .svn -exclude .git -exclude .hg -resolve-src-symlinks -rename /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/PanelSnap.build/Debug-iphonesimulator/PanelSnap.build/Objects-normal/arm64/PanelSnap.swiftsourceinfo /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Products/Debug-iphonesimulator/PanelSnap.swiftmodule/Project/arm64-apple-ios-simulator.swiftsourceinfo
+
+SwiftCompile normal x86_64 Compiling\ AppSettings.swift,\ BrowserModel.swift,\ BrowserShield.swift,\ BrowserView.swift,\ CharacterGlossary.swift,\ ComicCompressor.swift,\ ComicInfoParser.swift,\ ComicModels.swift,\ ComicSource.swift,\ CompanionAsk.swift,\ CompanionData.swift,\ CompanionModel.swift,\ CompanionView.swift,\ Components.swift,\ Console.swift,\ CrashReporter.swift,\ DiscoverCovers.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/AppSettings.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/BrowserModel.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/BrowserShield.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/BrowserView.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CharacterGlossary.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ComicCompressor.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ComicInfoParser.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Models/ComicModels.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ComicSource.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CompanionAsk.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CompanionData.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CompanionModel.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/CompanionView.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/Components.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Console.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/CrashReporter.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/DiscoverCovers.swift (in target 'PanelSnap' from project 'PanelSnap')
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/BrowserModel.swift:498:39: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+477 | 
+478 |     private func accelerate(id: UUID, download: WKDownload, url: URL, length: Int64, name: String) {
+479 |         Task {
+    |              |- note: 'self' implicitly strongly captured here
+    |              `- note: add 'self' as a capture list item to silence
+480 |             let headers = await requestHeaders(for: url)
+481 |             guard await probe(url, headers: headers, length: length) else {
+    :
+496 |             Console.log("browser: \(name) downloading over several connections (more are added while it speeds up)")
+497 |             let fast = SegmentedDownloader(url: url, headers: headers, total: length, dest: dest, connections: 8)
+498 |             fast.onProgress = { [weak self] bytes in
+    |                                       |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+    |                                       `- note: explicitly assign the capture list item to silence
+499 |                 DispatchQueue.main.async { self?.report(id, bytes: bytes, total: length) }
+500 |             }
+
+/Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/BrowserModel.swift:501:37: warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+477 | 
+478 |     private func accelerate(id: UUID, download: WKDownload, url: URL, length: Int64, name: String) {
+479 |         Task {
+    |              |- note: 'self' implicitly strongly captured here
+    |              `- note: add 'self' as a capture list item to silence
+480 |             let headers = await requestHeaders(for: url)
+481 |             guard await probe(url, headers: headers, length: length) else {
+    :
+499 |                 DispatchQueue.main.async { self?.report(id, bytes: bytes, total: length) }
+500 |             }
+501 |             fast.onFinish = { [weak self] error in
+    |                                     |- warning: 'weak' ownership of capture 'self' differs from implicitly-captured strong reference in outer scope [#ImplicitStrongCapture]
+    |                                     `- note: explicitly assign the capture list item to silence
+502 |                 DispatchQueue.main.async {
+503 |                     guard let self = self else { return }
+
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/AppSettings.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile AppSettings.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/BrowserModel.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile BrowserModel.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/BrowserShield.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile BrowserShield.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/BrowserView.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile BrowserView.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CharacterGlossary.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile CharacterGlossary.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ComicCompressor.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ComicCompressor.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ComicInfoParser.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ComicInfoParser.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Models/ComicModels.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ComicModels.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ComicSource.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile ComicSource.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CompanionAsk.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile CompanionAsk.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CompanionData.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile CompanionData.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CompanionModel.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile CompanionModel.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/CompanionView.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile CompanionView.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/Components.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile Components.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Console.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile Console.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/CrashReporter.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile CrashReporter.swift
+
+SwiftCompile normal x86_64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/DiscoverCovers.swift (in target 'PanelSnap' from project 'PanelSnap')
+    cd /Users/runner/work/PanelSnap/PanelSnap
+    builtin-SwiftPerFileCompile DiscoverCovers.swift
+
+PruneExplicitPrecompiledModules /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/ExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/PanelSnap/PanelSnap/build-sim/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules
+
+PruneExplicitPrecompiledModules /Users/runner/work/PanelSnap/PanelSnap/build-sim/SDKExplicitPrecompiledModules
+
+** BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftCompile normal arm64 /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CompanionModel.swift (in target 'PanelSnap' from project 'PanelSnap')
+	SwiftCompile normal arm64 Compiling\ AppSettings.swift,\ BrowserModel.swift,\ BrowserShield.swift,\ BrowserView.swift,\ CharacterGlossary.swift,\ ComicCompressor.swift,\ ComicInfoParser.swift,\ ComicModels.swift,\ ComicSource.swift,\ CompanionAsk.swift,\ CompanionData.swift,\ CompanionModel.swift,\ CompanionView.swift,\ Components.swift,\ Console.swift,\ CrashReporter.swift,\ DiscoverCovers.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/AppSettings.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/BrowserModel.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/BrowserShield.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/BrowserView.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CharacterGlossary.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ComicCompressor.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ComicInfoParser.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Models/ComicModels.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/ComicSource.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CompanionAsk.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CompanionData.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Companion/CompanionModel.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/CompanionView.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Views/Components.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/Console.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/CrashReporter.swift /Users/runner/work/PanelSnap/PanelSnap/PanelSnap/Services/DiscoverCovers.swift (in target 'PanelSnap' from project 'PanelSnap')
+	Building project PanelSnap with scheme PanelSnap and configuration Debug
+(3 failures)
