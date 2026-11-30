@@ -506,7 +506,9 @@ final class CompanionModel: ObservableObject {
         var after: [StoryBeat] = []
         if spoilers { after = await earlierIssues(count: 2, after: true, spoilers: true) }
         if !before.isEmpty && CompanionModel.wantsRecap(question) {
-            let each = max(300, min(1000, budget * 30 / 100 / before.count))
+            // Issues the reader has really read get the detail; when it isn't known yet where they are in the book, the issues
+            // before the book are only background, so each is kept short and the pages being read carry the answer.
+            let each = activeMark?.estimated == true && !spoilers ? 260 : max(300, min(1000, budget * 30 / 100 / before.count))
             earlier = "WHAT HAPPENED IN THE ISSUES JUST BEFORE THIS ONE (earlier issues of the same series, oldest first; already past for the reader, so safe to tell):\n"
                 + before.map { "[\($0.label), \($0.source)] " + TextClean.shorten($0.full.isEmpty ? $0.text : $0.full, limit: each) }.joined(separator: "\n")
                 + "\n\n"

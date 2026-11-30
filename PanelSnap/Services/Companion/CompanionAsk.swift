@@ -80,7 +80,8 @@ final class CompanionAsk: ObservableObject {
     or issue numbers) if the sources say; if no source says, say that plainly. \
     When the reader asks for the story so far, a recap or what led up to this issue, write one short line for each issue in the notes headed \
     "WHAT HAPPENED IN THE ISSUES JUST BEFORE THIS ONE", oldest first, each starting with its issue number and a colon and naming the characters and what changed. \
-    End with one line starting "Right now:" about what the pages being read show. The page words alone never give the story so far. \
+    End with a part starting "Right now:" of two or three sentences giving the most detail you can about the pages the reader has actually read: \
+    who is there, what they say and do, and what has just happened, using the page words and the issue facts up to the page on screen. The page words alone never give the story so far. \
     If those notes are missing, say you could not find the earlier issues. \
     Do not reveal events the reader has not reached unless spoilers are allowed. At most four sentences unless asked for more. \
     The page words and any attached picture only show who is in the scene and what they say; they do not tell you where \
