@@ -1,296 +1,296 @@
-    t =    25.68s     Synthesize event
-    t =    25.69s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    25.71s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    25.73s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    26.04s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 016.0 panel-back
-    t =    27.65s Tap Window (First Match)[0.04, 0.50]
-    t =    27.66s     Wait for com.jakebway.panelsnap to idle
-    t =    27.66s     Find the Window (First Match)
-    t =    27.69s     Check for interrupting elements affecting Window
-    t =    27.73s         Wait for com.apple.springboard to idle
-    t =    27.78s     Synthesize event
-    t =    27.79s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    27.80s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    27.83s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    28.14s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 018.1 tap-other-panel
-    t =    29.75s Tap Window (First Match)[0.50, 0.35]
-    t =    29.75s     Wait for com.jakebway.panelsnap to idle
-    t =    29.76s     Find the Window (First Match)
-    t =    29.79s     Check for interrupting elements affecting Window
-    t =    29.83s         Wait for com.apple.springboard to idle
-    t =    29.88s     Synthesize event
-    t =    29.89s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    29.91s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    29.94s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    30.24s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 020.2 tap-panel-again
-    t =    31.86s Tap Window (First Match)[0.50, 0.50]
-    t =    31.86s     Wait for com.jakebway.panelsnap to idle
-    t =    31.86s     Find the Window (First Match)
-    t =    31.89s     Check for interrupting elements affecting Window
-    t =    31.94s         Wait for com.apple.springboard to idle
-    t =    31.99s     Synthesize event
-    t =    32.00s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    32.01s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    32.04s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    32.34s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 022.3 overview-tap
-    t =    33.96s Tap Window (First Match)[0.50, 0.50]
-    t =    33.96s     Wait for com.jakebway.panelsnap to idle
-    t =    33.96s     Find the Window (First Match)
-    t =    33.98s     Check for interrupting elements affecting Window
-    t =    34.01s         Wait for com.apple.springboard to idle
-    t =    34.07s     Synthesize event
-    t =    34.07s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    34.10s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    34.14s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    34.44s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 024.4 pinch-in
-    t =    36.05s Pinch with scale 2.4, velocity 1 in Window (First Match)
-    t =    36.05s     Wait for com.jakebway.panelsnap to idle
-    t =    36.06s     Find the Window (First Match)
-    t =    36.08s     Check for interrupting elements affecting Window
-    t =    36.12s         Wait for com.apple.springboard to idle
-    t =    36.18s     Synthesize event
-    t =    36.18s         Pinching with rect {{50, 50}, {366, 578}}
-    t =    38.94s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 028.9 pan
-    t =    40.55s Press Window (First Match)[0.70, 0.60] for 0.1 seconds, then drag to Window (First Match)[0.30, 0.40] with velocity of 250.00 pixels per second, and then hold for 0.0 seconds 
-    t =    40.55s     Wait for com.jakebway.panelsnap to idle
-    t =    40.56s     Find the Window (First Match)
-    t =    40.59s     Check for interrupting elements affecting Window
-    t =    40.62s         Wait for com.apple.springboard to idle
-    t =    40.68s     Synthesize event
-    t =    40.68s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    40.70s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    40.72s         Find the Window (First Match)
-    t =    40.75s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    40.78s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    42.03s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 032.0 flick
-    t =    43.64s Press Window (First Match)[0.30, 0.50] for 0.0 seconds, then drag to Window (First Match)[0.75, 0.50] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
-    t =    43.64s     Wait for com.jakebway.panelsnap to idle
-    t =    43.65s     Find the Window (First Match)
-    t =    43.67s     Check for interrupting elements affecting Window
-    t =    43.70s         Wait for com.apple.springboard to idle
-    t =    43.76s     Synthesize event
-    t =    43.76s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    43.80s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    43.81s         Find the Window (First Match)
-    t =    43.84s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    43.86s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    44.42s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 035.0 pinch-out
-    t =    46.63s Pinch with scale 0.4, velocity -1 in Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    46.63s     Wait for com.jakebway.panelsnap to idle
-    t =    46.64s     Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    46.65s     Check for interrupting elements affecting Window
-    t =    46.70s         Wait for com.apple.springboard to idle
-    t =    46.74s     Synthesize event
-    t =    46.75s         Pinching with rect {{50, 50}, {366, 578}}
-    t =    47.51s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 037.5 double-tap-in
-    t =    49.12s Double tap Window (First Match)[0.50, 0.50]
-    t =    49.12s     Wait for com.jakebway.panelsnap to idle
-    t =    49.13s     Find the Window (First Match)
-    t =    49.15s     Check for interrupting elements affecting Window
-    t =    49.18s         Wait for com.apple.springboard to idle
-    t =    49.23s     Synthesize event
-    t =    49.23s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    49.25s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    49.27s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    49.63s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 039.6 double-tap-out
-    t =    51.24s Double tap Window (First Match)[0.50, 0.50]
-    t =    51.24s     Wait for com.jakebway.panelsnap to idle
-    t =    51.24s     Find the Window (First Match)
-    t =    51.26s     Check for interrupting elements affecting Window
-    t =    51.30s         Wait for com.apple.springboard to idle
-    t =    51.35s     Synthesize event
-    t =    51.35s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    51.37s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    51.39s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    51.74s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 041.7 pinch-on-panel
-    t =    53.36s Tap Window (First Match)[0.96, 0.50]
-    t =    53.36s     Wait for com.jakebway.panelsnap to idle
-    t =    53.36s     Find the Window (First Match)
-    t =    53.38s     Check for interrupting elements affecting Window
-    t =    53.41s         Wait for com.apple.springboard to idle
-    t =    53.45s     Synthesize event
-    t =    53.45s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    53.48s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    53.50s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    53.80s     Wait for com.jakebway.panelsnap to idle
-    t =    55.42s Pinch with scale 1.6, velocity 0.8 in Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    55.42s     Wait for com.jakebway.panelsnap to idle
-<unknown>:0: warning: -[PanelSnapUITests.ReaderUITests testGestureFlow] : [Internal] Thread running at User-initiated quality-of-service class waiting on a lower QoS thread running at Utility quality-of-service class. Investigate ways to avoid priority inversions
-    t =    55.49s     Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    55.53s     Check for interrupting elements affecting Window
-    t =    55.58s         Wait for com.apple.springboard to idle
-    t =    55.63s     Synthesize event
-    t =    55.64s         Pinching with rect {{50, 50}, {366, 578}}
-    t =    58.01s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 048.0 pinch-out-to-page
-    t =    59.62s Pinch with scale 0.3, velocity -1 in Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    59.62s     Wait for com.jakebway.panelsnap to idle
-    t =    59.62s     Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    63.39s     Check for interrupting elements affecting Window
-    t =    64.04s         Wait for com.apple.springboard to idle
-    t =    64.14s     Synthesize event
-    t =    64.14s         Pinching with rect {{50, 50}, {366, 578}}
-    t =    64.96s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 055.0 swipe-left-1
-    t =    66.58s Press Window (First Match)[0.85, 0.50] for 0.0 seconds, then drag to Window (First Match)[0.15, 0.50] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
-    t =    66.58s     Wait for com.jakebway.panelsnap to idle
-    t =    66.59s     Find the Window (First Match)
-    t =    68.82s     Check for interrupting elements affecting Window
-    t =    69.50s         Wait for com.apple.springboard to idle
-    t =    69.55s     Synthesize event
-    t =    69.55s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    69.86s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    70.38s         Find the Window (First Match)
-    t =    73.05s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    73.67s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    74.96s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 064.9 swipe-left-2
-    t =    76.56s Press Window (First Match)[0.85, 0.50] for 0.0 seconds, then drag to Window (First Match)[0.15, 0.50] with velocity of 750.00 pixels per second, and then hold for 0.0 seconds 
-    t =    76.56s     Wait for com.jakebway.panelsnap to idle
-    t =    76.57s     Find the Window (First Match)
-    t =    76.63s     Check for interrupting elements affecting Window
-    t =    76.74s         Wait for com.apple.springboard to idle
-    t =    76.81s     Synthesize event
-    t =    76.82s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    76.92s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    76.95s         Find the Window (First Match)
-    t =    77.04s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    77.12s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    77.92s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 067.9 swipe-right
-    t =    79.55s Press Window (First Match)[0.15, 0.50] for 0.0 seconds, then drag to Window (First Match)[0.85, 0.50] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
-    t =    79.55s     Wait for com.jakebway.panelsnap to idle
-    t =    79.55s     Find the Window (First Match)
-    t =    79.63s     Check for interrupting elements affecting Window
-    t =    79.69s         Wait for com.apple.springboard to idle
-    t =    79.76s     Synthesize event
-    t =    79.77s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    79.81s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    79.82s         Find the Window (First Match)
-    t =    79.87s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    79.93s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    81.27s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 071.3 page-edge-tap
-    t =    82.89s Tap Window (First Match)[0.04, 0.50]
-    t =    82.89s     Wait for com.jakebway.panelsnap to idle
-    t =    82.89s     Find the Window (First Match)
-    t =    82.92s     Check for interrupting elements affecting Window
-    t =    83.00s         Wait for com.apple.springboard to idle
-    t =    83.05s     Synthesize event
-    t =    83.06s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    83.12s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    83.19s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    83.50s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 073.5 menu-open
-    t =    85.11s Tap Window (First Match)[0.50, 0.50]
-    t =    85.11s     Wait for com.jakebway.panelsnap to idle
-    t =    85.12s     Find the Window (First Match)
-    t =    85.15s     Check for interrupting elements affecting Window
-    t =    85.21s         Wait for com.apple.springboard to idle
-    t =    85.26s     Synthesize event
-    t =    85.26s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    85.29s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    85.33s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    85.63s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 075.6 menu-dismiss
-    t =    87.25s Tap Window (First Match)[0.50, 0.50]
-    t =    87.25s     Wait for com.jakebway.panelsnap to idle
-    t =    87.25s     Find the Window (First Match)
-    t =    87.29s     Check for interrupting elements affecting Window
-    t =    87.32s         Wait for com.apple.springboard to idle
-    t =    87.36s     Synthesize event
-    t =    87.37s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    87.40s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    87.43s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    87.73s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 077.7 menu-open-2
-    t =    89.35s Tap Window (First Match)[0.50, 0.50]
-    t =    89.35s     Wait for com.jakebway.panelsnap to idle
-    t =    89.37s     Find the Window (First Match)
-    t =    89.39s     Check for interrupting elements affecting Window
-    t =    89.43s         Wait for com.apple.springboard to idle
-    t =    89.48s     Synthesize event
-    t =    89.49s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    89.52s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    89.54s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    89.85s     Wait for com.jakebway.panelsnap to idle
-    t =    89.86s Waiting 4.0s for "page-scrubber" Any to exist
-    t =    90.87s     Checking `Expect predicate `existsNoRetry == 1` for object "page-scrubber" Any`
-    t =    90.87s         Checking existence of `"page-scrubber" Any`
-    t =    90.97s         Capturing element debug description
-    t =    91.89s     Checking `Expect predicate `existsNoRetry == 1` for object "page-scrubber" Any`
-    t =    91.89s         Checking existence of `"page-scrubber" Any`
-    t =    91.93s         Capturing element debug description
-    t =    92.87s     Checking `Expect predicate `existsNoRetry == 1` for object "page-scrubber" Any`
-    t =    92.87s         Checking existence of `"page-scrubber" Any`
-    t =    93.05s         Capturing element debug description
-    t =    93.87s     Checking `Expect predicate `existsNoRetry == 1` for object "page-scrubber" Any`
-    t =    93.87s         Checking existence of `"page-scrubber" Any`
-    t =    94.05s         Capturing element debug description
-    t =    94.05s     Checking existence of `"page-scrubber" Any`
-    t =    95.34s Collecting debug information to assist test failure triage
-    t =    95.34s     Requesting snapshot of accessibility hierarchy for app with pid 10399
-UITEST: PHASE 083.8 swipe-up-companion
-    t =    95.45s Press Window (First Match)[0.50, 0.85] for 0.0 seconds, then drag to Window (First Match)[0.50, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
-    t =    95.45s     Wait for com.jakebway.panelsnap to idle
-    t =    95.49s     Find the Window (First Match)
-    t =    96.10s     Check for interrupting elements affecting Window
-    t =    96.95s         Wait for com.apple.springboard to idle
-    t =    97.09s     Synthesize event
-    t =    97.12s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    97.77s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    98.58s         Find the Window (First Match)
-    t =    99.52s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =    99.58s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =   100.67s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 091.3 swipe-down-close
-    t =   102.87s Press Window (First Match)[0.50, 0.30] for 0.0 seconds, then drag to Window (First Match)[0.50, 0.90] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
-    t =   102.87s     Wait for com.jakebway.panelsnap to idle
-    t =   102.88s     Find the Window (First Match)
-    t =   102.92s     Check for interrupting elements affecting Window
-    t =   102.96s         Wait for com.apple.springboard to idle
-    t =   103.01s     Synthesize event
+    t =    83.72s Tap Window (First Match)[0.50, 0.33]
+    t =    83.72s     Wait for com.jakebway.panelsnap to idle
+    t =    83.74s     Find the Window (First Match)
+    t =    83.82s     Check for interrupting elements affecting Window
+    t =    83.97s         Wait for com.apple.springboard to idle
+    t =    84.03s     Synthesize event
+    t =    84.03s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =    84.17s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =    84.39s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =    84.76s     Wait for com.jakebway.panelsnap to idle
+    t =    84.77s Waiting 1.2s for "page-scrubber" Any to exist
+    t =    85.86s     Checking `Expect predicate `existsNoRetry == 1` for object "page-scrubber" Any`
+    t =    85.86s         Checking existence of `"page-scrubber" Any`
+    t =    86.01s         Capturing element debug description
+    t =    86.02s     Checking existence of `"page-scrubber" Any`
+    t =    86.07s Collecting debug information to assist test failure triage
+    t =    86.07s     Requesting snapshot of accessibility hierarchy for app with pid 24371
+    t =    86.16s Tap Window (First Match)[0.50, 0.66]
+    t =    86.16s     Wait for com.jakebway.panelsnap to idle
+    t =    86.16s     Find the Window (First Match)
+    t =    86.22s     Check for interrupting elements affecting Window
+    t =    86.32s         Wait for com.apple.springboard to idle
+    t =    86.39s     Synthesize event
+    t =    86.41s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =    86.46s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =    86.53s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =    86.84s     Wait for com.jakebway.panelsnap to idle
+    t =    86.85s Waiting 1.2s for "page-scrubber" Any to exist
+    t =    87.86s     Checking `Expect predicate `existsNoRetry == 1` for object "page-scrubber" Any`
+    t =    87.86s         Checking existence of `"page-scrubber" Any`
+    t =    87.95s         Capturing element debug description
+    t =    88.06s     Checking existence of `"page-scrubber" Any`
+    t =    88.12s Collecting debug information to assist test failure triage
+    t =    88.12s     Requesting snapshot of accessibility hierarchy for app with pid 24371
+    t =    88.17s Tap Window (First Match)[0.50, 0.02]
+    t =    88.17s     Wait for com.jakebway.panelsnap to idle
+    t =    88.18s     Find the Window (First Match)
+    t =    88.23s     Check for interrupting elements affecting Window
+    t =    88.34s         Wait for com.apple.springboard to idle
+    t =    88.40s     Synthesize event
+    t =    88.42s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =    88.50s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =    88.55s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =    88.89s     Wait for com.jakebway.panelsnap to idle
+    t =    88.90s Waiting 1.2s for "page-scrubber" Any to exist
+    t =    89.93s     Checking `Expect predicate `existsNoRetry == 1` for object "page-scrubber" Any`
+    t =    89.94s         Checking existence of `"page-scrubber" Any`
+    t =    90.01s         Capturing element debug description
+    t =    90.11s     Checking existence of `"page-scrubber" Any`
+    t =    90.25s Collecting debug information to assist test failure triage
+    t =    90.25s     Requesting snapshot of accessibility hierarchy for app with pid 24371
+    t =    90.31s Tap Window (First Match)[0.50, 0.98]
+    t =    90.31s     Wait for com.jakebway.panelsnap to idle
+    t =    90.31s     Find the Window (First Match)
+    t =    90.35s     Check for interrupting elements affecting Window
+    t =    90.42s         Wait for com.apple.springboard to idle
+    t =    90.50s     Synthesize event
+    t =    90.51s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =    90.57s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =    90.63s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =    90.96s     Wait for com.jakebway.panelsnap to idle
+    t =    90.97s Waiting 1.2s for "page-scrubber" Any to exist
+    t =    92.03s     Checking `Expect predicate `existsNoRetry == 1` for object "page-scrubber" Any`
+    t =    92.03s         Checking existence of `"page-scrubber" Any`
+    t =    92.17s     Checking existence of `"page-scrubber" Any`
+UITEST: PHASE 077.8 scrub-drag
+    t =    92.29s Press "page-scrubber" Any[0.10, 0.50] for 0.1 seconds, then drag to "page-scrubber" Any[0.90, 0.50] with velocity of 250.00 pixels per second, and then hold for 0.3 seconds 
+    t =    92.29s     Wait for com.jakebway.panelsnap to idle
+    t =    92.36s     Find the "page-scrubber" Any
+    t =    92.57s     Check for interrupting elements affecting "page-scrubber" Other
+    t =    92.77s         Wait for com.apple.springboard to idle
+    t =    92.84s     Synthesize event
+    t =    92.87s         Find the "page-scrubber" Other
+    t =    93.11s         Find the "page-scrubber" Other
+    t =    93.21s         Find the "page-scrubber" Other
+    t =    93.33s         Find the "page-scrubber" Other
+    t =    93.46s         Find the "page-scrubber" Other
+    t =    95.30s     Wait for com.jakebway.panelsnap to idle
+UITEST: PHASE 082.4 scrub-back
+    t =    96.93s Press "page-scrubber" Other[0.90, 0.50] for 0.1 seconds, then drag to "page-scrubber" Other[0.20, 0.50] with velocity of 500.00 pixels per second, and then hold for 0.3 seconds 
+    t =    96.94s     Wait for com.jakebway.panelsnap to idle
+    t =    96.94s     Find the "page-scrubber" Other
+    t =    97.02s     Check for interrupting elements affecting "page-scrubber" Other
+    t =    97.09s         Wait for com.apple.springboard to idle
+    t =    97.18s     Synthesize event
+    t =    97.19s         Find the "page-scrubber" Other
+    t =    97.25s         Find the "page-scrubber" Other
+    t =    97.33s         Find the "page-scrubber" Other
+    t =    97.40s         Find the "page-scrubber" Other
+    t =    97.56s         Find the "page-scrubber" Other
+    t =    98.80s     Wait for com.jakebway.panelsnap to idle
+UITEST: PHASE 085.9 menu-dismiss
+    t =   100.43s Tap Window (First Match)[0.50, 0.33]
+    t =   100.43s     Wait for com.jakebway.panelsnap to idle
+    t =   100.44s     Find the Window (First Match)
+    t =   100.50s     Check for interrupting elements affecting Window
+    t =   100.60s         Wait for com.apple.springboard to idle
+    t =   100.68s     Synthesize event
+    t =   100.69s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   100.74s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   100.78s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   101.13s     Wait for com.jakebway.panelsnap to idle
+UITEST: PHASE 088.3 page-advance-taps
+    t =   102.77s Tap Window (First Match)[0.96, 0.50]
+    t =   102.77s     Wait for com.jakebway.panelsnap to idle
+    t =   102.78s     Find the Window (First Match)
+    t =   102.82s     Check for interrupting elements affecting Window
+    t =   102.88s         Wait for com.apple.springboard to idle
+    t =   102.97s     Synthesize event
+    t =   102.98s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
     t =   103.02s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
     t =   103.05s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =   103.06s         Find the Window (First Match)
-    t =   103.09s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =   103.11s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
-    t =   104.21s     Wait for com.jakebway.panelsnap to idle
-UITEST: PHASE 094.6 done
-    t =   106.23s Tear Down
-Test Case '-[PanelSnapUITests.ReaderUITests testGestureFlow]' passed (107.939 seconds).
-Test Suite 'ReaderUITests' passed at 2026-11-30 06:08:29.169.
-	 Executed 1 test, with 0 failures (0 unexpected) in 107.939 (107.976) seconds
-Test Suite 'PanelSnapUITests.xctest' passed at 2026-11-30 06:08:29.173.
-	 Executed 1 test, with 0 failures (0 unexpected) in 107.939 (107.980) seconds
-Test Suite 'Selected tests' passed at 2026-11-30 06:08:29.173.
-	 Executed 1 test, with 0 failures (0 unexpected) in 107.939 (107.985) seconds
-2026-11-30 06:08:29.676 xcodebuild[8243:30883] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-11-30 06:08:29.678 xcodebuild[8243:30883] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
-2026-11-30 06:08:29.681 xcodebuild[8243:30883] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-11-30 06:08:29.682 xcodebuild[8243:30883] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
-2026-11-30 06:08:29.712 xcodebuild[8243:30883] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-11-30 06:08:29.712 xcodebuild[8243:30883] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
-2026-11-30 06:08:29.871 xcodebuild[8243:30883] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-11-30 06:08:29.871 xcodebuild[8243:30883] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
-2026-11-30 06:08:29.872 xcodebuild[8243:30883] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-11-30 06:08:29.872 xcodebuild[8243:30883] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
-2026-11-30 06:08:29.873 xcodebuild[8243:30883] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
-2026-11-30 06:08:29.873 xcodebuild[8243:30883] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
-2026-11-30 06:08:56.998 xcodebuild[8243:30883] [MT] IDETestOperationsObserverDebug: 161.615 elapsed -- Testing started completed.
-2026-11-30 06:08:56.999 xcodebuild[8243:30883] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
-2026-11-30 06:08:56.999 xcodebuild[8243:30883] [MT] IDETestOperationsObserverDebug: 161.616 sec, +161.616 sec -- end
+    t =   103.36s     Wait for com.jakebway.panelsnap to idle
+    t =   103.93s Tap Window (First Match)[0.96, 0.50]
+    t =   103.93s     Wait for com.jakebway.panelsnap to idle
+    t =   103.93s     Find the Window (First Match)
+    t =   103.97s     Check for interrupting elements affecting Window
+    t =   104.01s         Wait for com.apple.springboard to idle
+    t =   104.08s     Synthesize event
+    t =   104.09s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   104.13s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   104.16s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   104.48s     Wait for com.jakebway.panelsnap to idle
+    t =   105.05s Tap Window (First Match)[0.96, 0.50]
+    t =   105.05s     Wait for com.jakebway.panelsnap to idle
+    t =   105.17s     Find the Window (First Match)
+    t =   105.20s     Check for interrupting elements affecting Window
+    t =   105.24s         Wait for com.apple.springboard to idle
+    t =   105.32s     Synthesize event
+    t =   105.33s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   105.37s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   105.40s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   105.72s     Wait for com.jakebway.panelsnap to idle
+    t =   106.29s Tap Window (First Match)[0.96, 0.50]
+    t =   106.29s     Wait for com.jakebway.panelsnap to idle
+    t =   106.30s     Find the Window (First Match)
+    t =   106.35s     Check for interrupting elements affecting Window
+    t =   106.40s         Wait for com.apple.springboard to idle
+    t =   106.48s     Synthesize event
+    t =   106.49s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   106.53s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   106.56s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   106.88s     Wait for com.jakebway.panelsnap to idle
+    t =   107.44s Tap Window (First Match)[0.96, 0.50]
+    t =   107.44s     Wait for com.jakebway.panelsnap to idle
+    t =   107.45s     Find the Window (First Match)
+    t =   107.48s     Check for interrupting elements affecting Window
+    t =   107.53s         Wait for com.apple.springboard to idle
+    t =   107.60s     Synthesize event
+    t =   107.61s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   107.67s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   107.72s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   108.02s     Wait for com.jakebway.panelsnap to idle
+    t =   108.58s Tap Window (First Match)[0.96, 0.50]
+    t =   108.58s     Wait for com.jakebway.panelsnap to idle
+    t =   108.59s     Find the Window (First Match)
+    t =   108.61s     Check for interrupting elements affecting Window
+    t =   108.66s         Wait for com.apple.springboard to idle
+    t =   108.72s     Synthesize event
+    t =   108.73s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   108.75s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   108.79s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   109.09s     Wait for com.jakebway.panelsnap to idle
+    t =   109.66s Tap Window (First Match)[0.96, 0.50]
+    t =   109.67s     Wait for com.jakebway.panelsnap to idle
+    t =   109.67s     Find the Window (First Match)
+    t =   109.70s     Check for interrupting elements affecting Window
+    t =   109.75s         Wait for com.apple.springboard to idle
+    t =   109.83s     Synthesize event
+    t =   109.84s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   109.88s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   109.93s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   110.29s     Wait for com.jakebway.panelsnap to idle
+    t =   110.85s Tap Window (First Match)[0.96, 0.50]
+    t =   110.85s     Wait for com.jakebway.panelsnap to idle
+    t =   110.86s     Find the Window (First Match)
+    t =   110.90s     Check for interrupting elements affecting Window
+    t =   110.95s         Wait for com.apple.springboard to idle
+    t =   111.02s     Synthesize event
+    t =   111.03s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   111.11s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   111.14s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   111.45s     Wait for com.jakebway.panelsnap to idle
+    t =   112.01s Tap Window (First Match)[0.96, 0.50]
+    t =   112.01s     Wait for com.jakebway.panelsnap to idle
+    t =   112.02s     Find the Window (First Match)
+    t =   112.04s     Check for interrupting elements affecting Window
+    t =   112.10s         Wait for com.apple.springboard to idle
+    t =   112.16s     Synthesize event
+    t =   112.17s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   112.20s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   112.24s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   112.55s     Wait for com.jakebway.panelsnap to idle
+    t =   113.12s Tap Window (First Match)[0.96, 0.50]
+    t =   113.12s     Wait for com.jakebway.panelsnap to idle
+    t =   113.13s     Find the Window (First Match)
+    t =   113.16s     Check for interrupting elements affecting Window
+    t =   113.21s         Wait for com.apple.springboard to idle
+    t =   113.28s     Synthesize event
+    t =   113.29s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   113.33s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   113.35s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   113.66s     Wait for com.jakebway.panelsnap to idle
+    t =   114.23s Tap Window (First Match)[0.96, 0.50]
+    t =   114.23s     Wait for com.jakebway.panelsnap to idle
+    t =   114.24s     Find the Window (First Match)
+    t =   114.36s     Check for interrupting elements affecting Window
+    t =   114.44s         Wait for com.apple.springboard to idle
+    t =   114.51s     Synthesize event
+    t =   114.52s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   115.66s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   116.17s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   116.55s     Wait for com.jakebway.panelsnap to idle
+    t =   117.11s Tap Window (First Match)[0.96, 0.50]
+    t =   117.11s     Wait for com.jakebway.panelsnap to idle
+    t =   117.12s     Find the Window (First Match)
+    t =   117.20s     Check for interrupting elements affecting Window
+    t =   117.28s         Wait for com.apple.springboard to idle
+    t =   117.35s     Synthesize event
+    t =   117.36s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   117.40s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   117.46s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   117.78s     Wait for com.jakebway.panelsnap to idle
+    t =   118.34s Tap Window (First Match)[0.96, 0.50]
+    t =   118.35s     Wait for com.jakebway.panelsnap to idle
+    t =   118.36s     Find the Window (First Match)
+    t =   118.41s     Check for interrupting elements affecting Window
+    t =   118.46s         Wait for com.apple.springboard to idle
+    t =   118.53s     Synthesize event
+    t =   118.53s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   118.59s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   118.64s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   118.97s     Wait for com.jakebway.panelsnap to idle
+    t =   119.54s Tap Window (First Match)[0.96, 0.50]
+    t =   119.54s     Wait for com.jakebway.panelsnap to idle
+    t =   119.54s     Find the Window (First Match)
+    t =   119.59s     Check for interrupting elements affecting Window
+    t =   119.66s         Wait for com.apple.springboard to idle
+    t =   119.71s     Synthesize event
+    t =   119.73s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   119.77s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   119.82s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   120.16s     Wait for com.jakebway.panelsnap to idle
+UITEST: PHASE 107.8 swipe-up-companion
+    t =   122.32s Press Window (First Match)[0.50, 0.85] for 0.0 seconds, then drag to Window (First Match)[0.50, 0.25] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   122.32s     Wait for com.jakebway.panelsnap to idle
+    t =   122.33s     Find the Window (First Match)
+    t =   122.49s     Check for interrupting elements affecting Window
+    t =   122.61s         Wait for com.apple.springboard to idle
+    t =   122.67s     Synthesize event
+    t =   122.70s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   122.82s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   122.88s         Find the Window (First Match)
+    t =   123.03s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   123.16s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   124.30s     Wait for com.jakebway.panelsnap to idle
+UITEST: PHASE 112.0 swipe-down-close
+    t =   126.51s Press Window (First Match)[0.50, 0.30] for 0.0 seconds, then drag to Window (First Match)[0.50, 0.90] with velocity of 500.00 pixels per second, and then hold for 0.0 seconds 
+    t =   126.51s     Wait for com.jakebway.panelsnap to idle
+    t =   126.52s     Find the Window (First Match)
+    t =   126.61s     Check for interrupting elements affecting Window
+    t =   126.93s         Wait for com.apple.springboard to idle
+    t =   126.98s     Synthesize event
+    t =   127.05s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   127.16s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   127.22s         Find the Window (First Match)
+    t =   127.32s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   127.46s         Find the Window at {{0.0, 0.0}, {466.0, 678.0}}
+    t =   128.68s     Wait for com.jakebway.panelsnap to idle
+UITEST: PHASE 116.2 done
+    t =   130.70s Tear Down
+Test Case '-[PanelSnapUITests.ReaderUITests testGestureFlow]' passed (131.718 seconds).
+Test Suite 'ReaderUITests' passed at 2026-11-30 06:53:30.739.
+	 Executed 1 test, with 0 failures (0 unexpected) in 131.718 (131.760) seconds
+Test Suite 'PanelSnapUITests.xctest' passed at 2026-11-30 06:53:30.756.
+	 Executed 1 test, with 0 failures (0 unexpected) in 131.718 (131.777) seconds
+Test Suite 'Selected tests' passed at 2026-11-30 06:53:30.757.
+	 Executed 1 test, with 0 failures (0 unexpected) in 131.718 (131.788) seconds
+2026-11-30 06:53:31.230 xcodebuild[23124:70937] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-30 06:53:31.269 xcodebuild[23124:70937] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-11-30 06:53:31.279 xcodebuild[23124:70937] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-30 06:53:31.279 xcodebuild[23124:70937] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-11-30 06:53:31.351 xcodebuild[23124:70937] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-30 06:53:31.351 xcodebuild[23124:70937] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-11-30 06:53:31.704 xcodebuild[23124:70937] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-30 06:53:31.711 xcodebuild[23124:70937] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-11-30 06:53:31.720 xcodebuild[23124:70937] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-30 06:53:31.721 xcodebuild[23124:70937] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-11-30 06:53:31.740 xcodebuild[23124:70937] [MT] IDESchemeActionSDKRecord: operatingSystemBuild = <DVTBuildVersion 24A94232>, error = invalidDigitCount(94232).
+2026-11-30 06:53:31.740 xcodebuild[23124:70937] [MT] IDESchemeActionDeviceRecord: versionAndBuild = 27.2 (24B91016s), error = invalidDigitCount(91016).
+2026-11-30 06:54:14.921 xcodebuild[23124:70937] [MT] IDETestOperationsObserverDebug: 196.318 elapsed -- Testing started completed.
+2026-11-30 06:54:14.921 xcodebuild[23124:70937] [MT] IDETestOperationsObserverDebug: 0.000 sec, +0.000 sec -- start
+2026-11-30 06:54:14.921 xcodebuild[23124:70937] [MT] IDETestOperationsObserverDebug: 196.318 sec, +196.318 sec -- end
 
 Test session results, code coverage, and logs:
 	/Users/runner/work/PanelSnap/PanelSnap/ui.xcresult
