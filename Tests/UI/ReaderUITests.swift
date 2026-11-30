@@ -201,9 +201,9 @@ final class ReaderUITests: XCTestCase {
         phase("page-edge-tap");  at(0.04, 0.5).tap(); rest()
         phase("menu-open");      at(0.5, 0.5).tap(); rest()
         phase("menu-dismiss");   at(0.5, 0.5).tap(); rest()
-        phase("menu-open-2");    at(0.5, 0.5).tap(); rest()
+        phase("menu-open-2");    at(0.5, 0.5).tap()      // no rest here: the controls hide themselves after a few seconds
         let bar = app.descendants(matching: .any)["page-scrubber"]
-        if bar.waitForExistence(timeout: 3) {
+        if bar.waitForExistence(timeout: 4) {
             phase("scrub-drag")
             bar.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5))
                 .press(forDuration: 0.1, thenDragTo: bar.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)), withVelocity: .slow, thenHoldForDuration: 0.3)

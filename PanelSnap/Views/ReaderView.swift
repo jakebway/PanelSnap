@@ -38,13 +38,16 @@ struct ReaderHost: View {
                         .buttonStyle(YellowButtonStyle())
                 }
             } else {
-                VStack(spacing: 14) {
-                    ProgressView()
-                        .tint(.white)
-                        .scaleEffect(1.3)
-                    Text("Opening…")
-                        .font(.footnote)
-                        .foregroundStyle(.white.opacity(0.7))
+                ZStack {
+                    OpeningCover(entry: entry)
+                    VStack(spacing: 14) {
+                        ProgressView()
+                            .tint(.white)
+                            .scaleEffect(1.3)
+                        Text("Opening…")
+                            .font(.footnote)
+                            .foregroundStyle(.white.opacity(0.7))
+                    }
                 }
             }
         }
@@ -203,6 +206,9 @@ struct ReaderView: View {
         ZStack {
             Color.black
 
+            // While the first page is being read, the cover stays up (instead of a black screen) and the page fades in over it.
+            if model.image == nil && model.pageIndex == 0 && !vertical { OpeningCover(entry: entry) }
+
             if vertical {
                 VerticalReader(model: model, size: size, scrollTarget: $scrollTarget, onTap: {
                     chromeVisible.toggle()
@@ -281,6 +287,7 @@ struct ReaderView: View {
             }
         }
         .frame(width: size.width, height: size.height)
+        .animation(.easeOut(duration: 0.28), value: model.image == nil)
         .clipped()
     }
 
@@ -609,5 +616,31 @@ struct ReaderView: View {
         .padding(26)
         .background(Theme.card, in: RoundedRectangle(cornerRadius: 26, style: .continuous))
         .padding(40)
+    }
+}
+
+
+/// The comic's cover, dimmed, shown while the first page is read, so opening a comic never shows a black screen.
+struct OpeningCover: View {
+    @EnvironmentObject var library: LibraryStore
+    let entry: ComicEntry
+    @State private var image: UIImage?
+
+    var body: some View {
+        ZStack {
+            if let img = image {
+                Image(uiImage: img)
+                    .resizable()
+                    .scaledToFit()
+                    .opacity(0.45)
+                    .transition(.opacity)
+            }
+        }
+        .animation(.easeOut(duration: 0.2), value: image == nil)
+        .task {
+            let url = library.coverURL(for: entry)
+            image = CoverCache.shared.cached(url)
+            if image == nil { image = await CoverCache.shared.load(url) }
+        }
     }
 }
