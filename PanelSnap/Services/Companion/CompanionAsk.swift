@@ -180,7 +180,7 @@ final class CompanionAsk: ObservableObject {
                 let ctx = await gather(budget)
                 var prompt = makePrompt(ctx)
                 // Think first: work out, from the sources only, what the facts add up to; then write the answer from that.
-                if page == nil || attempt > 0 {
+                do {
                     stage = "Thinking…"
                     if let thought = await Self.think(prompt: prompt, permissive: permissive) {
                         let checked = Self.ground(thought, context: ctx)

@@ -314,6 +314,7 @@ final class CompanionModel: ObservableObject {
         let vocab = askVocabulary()
         let publisher = data.publisher ?? identity.publisher
         let allNotes = notes
+        Task { [weak self] in _ = await self?.earlierIssues() }            // the earlier issues' plots, so they are ready on send
         speculateTask = Task.detached(priority: .utility) {
             try? await Task.sleep(nanoseconds: 700_000_000)           // wait for a pause in typing
             guard !Task.isCancelled else { return }
@@ -405,16 +406,16 @@ final class CompanionModel: ObservableObject {
 
     /// What happened in the few issues before the one being read (they are already past, so they are not spoilers).
     /// The wiki is asked first, the Grand Comics Database for anything it doesn't have. Gives up after a few seconds.
-    private func earlierIssues(count: Int = 4) async -> [StoryBeat] {
+    private func earlierIssues(count: Int = 4, after: Bool = false) async -> [StoryBeat] {
         let series = activeMark?.series ?? data.series ?? identity.series ?? ""
         guard !series.isEmpty, settings.onlineLookup,
-              let number = Int(activeMark?.issue ?? identity.issue ?? data.issue ?? ""), number > 1 else { return [] }
+              let number = Int(activeMark?.issue ?? identity.issue ?? data.issue ?? ""), after || number > 1 else { return [] }
         // In a collected edition the file's own year is the reprint's, so the issue's year (from the wiki or the contents list) is used.
         let year = activeMark?.year ?? data.issueYear ?? (activeMark == nil ? identity.year : nil)
         let publisher = data.publisher ?? identity.publisher
-        let key = "\(series)|\(year ?? 0)|\(number)"
+        let key = "\(series)|\(year ?? 0)|\(number)|\(after ? "after" : "before")"
         if let hit = earlierCache[key] { return hit }
-        let numbers = Array((max(1, number - count)..<number))
+        let numbers = after ? Array((number + 1)...(number + count)) : Array((max(1, number - count)..<number))
         let beats: [StoryBeat] = await withTaskGroup(of: (Int, StoryBeat?).self) { group in
             for n in numbers {
                 group.addTask {
@@ -484,23 +485,25 @@ final class CompanionModel: ObservableObject {
         }
         let found = await live + (await timelineTask.value)
         // Everything found goes into one pool, and only the sentences closest in meaning to the question are kept.
-        let pool = (found + facts + plotParts(spoilers: spoilers)).filter { Knowledge.wantsScreen(fixedQuestion) || !Knowledge.isScreenTopic(String($0.prefix(80))) }
+        let pool = (found + facts + plotParts(spoilers: spoilers) + surrounding).filter { Knowledge.wantsScreen(fixedQuestion) || !Knowledge.isScreenTopic(String($0.prefix(80))) }
         let cap = budget * 45 / 100
         let q = fixedQuestion
         let ranked = await Task.detached(priority: .userInitiated) { Passages.best(parts: pool, question: q, maxChars: cap) }.value
-        // For a recap, what happened in the previous issues goes in first, in order, so the answer is built on it.
+        // The issues around this one (the ones before always; the ones after only if spoilers are allowed). A recap gets the
+        // earlier ones in full, in order; for any other question they join the pool and the closest passages are chosen.
         var earlier = ""
-        // (A collected edition already knows its own earlier issues; the ones before the book's first issue still come from here.)
-        let knownBefore = collectionStory.filter { $0.order < (activeMark.flatMap { m in plan.firstIndex(where: { $0.issue == Int(m.issue) }) } ?? 0) }.count
-        if CompanionModel.wantsRecap(question) && knownBefore < 3 {
-            let beats = await earlierIssues()
-            if !beats.isEmpty {
-                let each = max(300, min(1000, budget * 30 / 100 / beats.count))
-                earlier = "WHAT HAPPENED IN THE ISSUES JUST BEFORE THIS ONE (earlier issues of the same series, oldest first; already past for the reader, so safe to tell):\n"
-                    + beats.map { "[\($0.label), \($0.source)] " + TextClean.shorten($0.full.isEmpty ? $0.text : $0.full, limit: each) }.joined(separator: "\n")
-                    + "\n\n"
-            }
+        var surrounding: [String] = []
+        let before = await earlierIssues()
+        let after = spoilers ? await earlierIssues(count: 2, after: true) : []
+        if !before.isEmpty && CompanionModel.wantsRecap(question) {
+            let each = max(300, min(1000, budget * 30 / 100 / before.count))
+            earlier = "WHAT HAPPENED IN THE ISSUES JUST BEFORE THIS ONE (earlier issues of the same series, oldest first; already past for the reader, so safe to tell):\n"
+                + before.map { "[\($0.label), \($0.source)] " + TextClean.shorten($0.full.isEmpty ? $0.text : $0.full, limit: each) }.joined(separator: "\n")
+                + "\n\n"
+        } else {
+            surrounding += before.map { "[Plot of the earlier issue \($0.label), \($0.source)] " + ($0.full.isEmpty ? $0.text : $0.full) }
         }
+        surrounding += after.map { "[Plot of the later issue \($0.label), \($0.source); spoilers] " + ($0.full.isEmpty ? $0.text : $0.full) }
         let keyFacts = ""      // the per-source note step invented facts ("Scarlet Witch is Pietro's wife"), so the answer is written from the sources directly
         // The sources come first: they are what answers are made from.
         var ctx = ""
