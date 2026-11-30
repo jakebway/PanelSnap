@@ -70,14 +70,25 @@ jobs:
         continue-on-error: true
         run: |
           set -o pipefail
+          set +e
+          # Record the whole screen while the tests run, for the frame-by-frame smoothness check.
+          xcrun simctl io ${{ steps.sim.outputs.udid }} recordVideo --codec h264 --force flow.mp4 > rec.log 2>&1 &
+          REC=$!
+          sleep 2
           xcodebuild test-without-building -project PanelSnap.xcodeproj -scheme PanelSnap \
             -destination "id=${{ steps.sim.outputs.udid }}" -derivedDataPath build-ui \
             ${{ inputs.only != '' && format('-only-testing:PanelSnapUITests/ReaderUITests/{0}', inputs.only) || '' }} \
             -resultBundlePath ui.xcresult 2>&1 | tee test-ui.log | tail -n 80
+          RC=${PIPESTATUS[0]}
+          kill -INT $REC 2>/dev/null || true
+          wait $REC 2>/dev/null || true
+          exit $RC
       - name: Collect results
         if: always()
         run: |
           mkdir -p report/ui
+          [ -f flow.mp4 ] && cp flow.mp4 report/ui/flow.mp4 || true
+          grep "PHASE" test-ui.log | sed 's/^.*PHASE/PHASE/' > report/ui/phases.txt || true
           xcrun xcresulttool export attachments --path ui.xcresult --output-path /tmp/att || true
           python3 - <<'PY'
           import json, os, shutil

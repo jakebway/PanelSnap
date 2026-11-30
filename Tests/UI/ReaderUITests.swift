@@ -169,6 +169,56 @@ final class ReaderUITests: XCTestCase {
         XCTAssertTrue(field.waitForExistence(timeout: 4), "holding a comic on another should open the new-shelf naming sheet")
     }
 
+    /// One long run through every gesture, with pauses between, while the workflow records the screen. The recording is then
+    /// checked frame by frame for jumps, flashes and snap-backs (see Scripts/analyze-flow.py). `PHASE` lines name each step.
+    func testGestureFlow() {
+        let t0 = Date()
+        func phase(_ name: String) {
+            consoleLog(String(format: "PHASE %05.1f %@", Date().timeIntervalSince(t0), name))
+        }
+        func rest(_ s: Double = 1.6) { settle(s) }
+        let win = app.windows.firstMatch
+
+        openComic(); rest(1.0)
+        phase("panel-next-1");   at(0.96, 0.5).tap(); rest()
+        phase("panel-next-2");   at(0.96, 0.5).tap(); rest()
+        phase("panel-next-3");   at(0.96, 0.5).tap(); rest()
+        phase("panel-back");     at(0.04, 0.5).tap(); rest()
+        phase("tap-other-panel"); at(0.5, 0.35).tap(); rest()
+        phase("tap-panel-again"); at(0.5, 0.5).tap(); rest()
+        phase("overview-tap");   at(0.5, 0.5).tap(); rest()
+        phase("pinch-in");       win.pinch(withScale: 2.4, velocity: 1.0); rest()
+        phase("pan");            at(0.7, 0.6).press(forDuration: 0.05, thenDragTo: at(0.3, 0.4), withVelocity: .slow, thenHoldForDuration: 0); rest()
+        phase("flick");          at(0.3, 0.5).press(forDuration: 0.02, thenDragTo: at(0.75, 0.5), withVelocity: .fast, thenHoldForDuration: 0); rest(2.2)
+        phase("pinch-out");      win.pinch(withScale: 0.4, velocity: -1.0); rest()
+        phase("double-tap-in");  at(0.5, 0.5).doubleTap(); rest()
+        phase("double-tap-out"); at(0.5, 0.5).doubleTap(); rest()
+        phase("pinch-on-panel"); at(0.96, 0.5).tap(); rest(); win.pinch(withScale: 1.6, velocity: 0.8); rest()
+        phase("pinch-out-to-page"); win.pinch(withScale: 0.3, velocity: -1.0); rest()
+        phase("swipe-left-1");   at(0.85, 0.5).press(forDuration: 0.02, thenDragTo: at(0.15, 0.5), withVelocity: .default, thenHoldForDuration: 0); rest()
+        phase("swipe-left-2");   at(0.85, 0.5).press(forDuration: 0.02, thenDragTo: at(0.15, 0.5), withVelocity: .fast, thenHoldForDuration: 0); rest()
+        phase("swipe-right");    at(0.15, 0.5).press(forDuration: 0.02, thenDragTo: at(0.85, 0.5), withVelocity: .default, thenHoldForDuration: 0); rest()
+        phase("page-edge-tap");  at(0.04, 0.5).tap(); rest()
+        phase("menu-open");      at(0.5, 0.5).tap(); rest()
+        phase("menu-dismiss");   at(0.5, 0.5).tap(); rest()
+        phase("menu-open-2");    at(0.5, 0.5).tap(); rest()
+        let bar = app.descendants(matching: .any)["page-scrubber"]
+        if bar.waitForExistence(timeout: 3) {
+            phase("scrub-drag")
+            bar.coordinate(withNormalizedOffset: CGVector(dx: 0.1, dy: 0.5))
+                .press(forDuration: 0.1, thenDragTo: bar.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5)), withVelocity: .slow, thenHoldForDuration: 0.3)
+            rest()
+            phase("scrub-back")
+            bar.coordinate(withNormalizedOffset: CGVector(dx: 0.9, dy: 0.5))
+                .press(forDuration: 0.1, thenDragTo: bar.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.5)), withVelocity: .default, thenHoldForDuration: 0.3)
+            rest()
+        }
+        phase("swipe-up-companion");  at(0.5, 0.85).press(forDuration: 0.02, thenDragTo: at(0.5, 0.25), withVelocity: .default, thenHoldForDuration: 0); rest(2.2)
+        phase("swipe-down-close");    at(0.5, 0.3).press(forDuration: 0.02, thenDragTo: at(0.5, 0.9), withVelocity: .default, thenHoldForDuration: 0); rest(2.0)
+        phase("done")
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+
     func testPageSwipes() {
         openComic()
         let a = shot("20-start")
